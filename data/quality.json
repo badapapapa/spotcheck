@@ -1,4 +1,15 @@
 {
-  "checkedThrough": "2026-12-02",
-  "open": []
+  "checkedThrough": "2026-12-03",
+  "open": [
+    {
+      "currency": "ISK",
+      "date": "2026-12-03",
+      "kind": "stale",
+      "severity": "soft",
+      "move": 0,
+      "z": -0.026584956230797454,
+      "peerZ": null,
+      "score": null
+    }
+  ]
 }
