@@ -1,6 +1,6 @@
 # 07 Typing at the moment rates arrive can be lost
 
-**Builder:** Claude (timing inside React, easy to get wrong). **Branch:** `fix/07-early-typing-lost`, not started. **Severity:** low.
+**Builder:** Claude (timing inside React, easy to get wrong). **Branch:** `fix/07-early-typing-lost`, based on `fix/01-amount-editing`. **Severity:** low.
 
 ## Problem
 
@@ -31,6 +31,14 @@ The box's text is held by React. When the data arrives, React queues a redraw. I
 
 Reversible with one revert. Blast radius: every field in the form on both pages. Do it after ticket 01, which changes the same file.
 
-## Until it is fixed
+## Review notes
 
-The WebKit job can fail now and then on that test. CI retries a failed test once, which hides most of these. The test is not skipped or changed.
+**Fixed, 27 December 2026.**
+
+- **Cause, confirmed:** a key press reaches React in two passes, down to the box and back up. In 13 of 200 traced WebKit runs, a redraw waiting for the rates ran between the two and wrote the old number back.
+- **Fix:** `app/components/TextInput.tsx` reads the box on the way down, before that redraw can run. Every text and date field in the form uses it, and so does Hedging's volatility.
+- **Criterion 1:** 300 of 300 in WebKit, test unchanged.
+- **Criteria 2 and 3:** `e2e/early-typing.spec.ts` holds the data back and releases it in the middle of a key press. Before the fix it failed on every number field on both pages, in Chromium and WebKit.
+- **Criterion 4:** the same file checks a new plan in the address, back, and a currency change.
+- **Criterion 5:** ticket 01's tests pass, unchanged.
+- **Left as is:** the strike slider can miss one step of a drag at the same moment. The next movement corrects it.
