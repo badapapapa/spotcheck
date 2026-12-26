@@ -31,12 +31,15 @@ Reversible with one revert. Blast radius: CI only. It may be flaky at first, so 
 
 ## Questions
 
-- WebKit has not run yet. It needs either CI, once the GitHub billing lock is cleared, or an 86 MB download on this Mac.
+None open.
 
 ## Review notes
 
-- **Built, 26 December 2026:** a `mobile-safari` project (iPhone 17 profile), `npm run e2e:webkit`, and a separate CI job. 260 cases are set to run in WebKit.
+- **Built, 26 December 2026:** a `mobile-safari` project (iPhone 17 profile), `npm run e2e:webkit`, and a separate CI job of 260 cases.
 - **Phone-only tests** now ask whether the device is a phone, not whether the project is called "mobile", so they also apply to the iPhone project.
-- **Left out of WebKit:** the mouse wheel test (Playwright has no wheel in mobile WebKit), the two clipboard tests and the memory test. The last three need Chromium and already said so.
+- **First WebKit run, on this Mac, 26 December 2026 (WebKit 27.2, Playwright build 2388):** 197 passed, 63 skipped, 0 failed, in 49 seconds. Three times over: 591 passed, 0 failed. No iPhone bugs found.
+- **The two clipboard tests now run in WebKit.** They had been skipped as a Playwright limit, which was wrong: WebKit only lacks the "clipboard-write" permission, and doesn't need it. With both on: 199 passed, 61 skipped.
+- **Still left out, both Playwright limits, checked:** the mouse wheel test ("Mouse wheel is not supported in mobile WebKit") and the memory test ("CDP session is only available in Chromium"). The other skipped cases need a mouse, a keyboard or a desktop, or check files that are the same in every browser.
+- **Criterion 1, met on this Mac only.** CI runs WebKit on Linux, which can differ, so read the first CI run before relying on it.
 - **Criterion 2, met:** the Chromium list is identical, all 1,044 cases. `npm run check` passed (673 unit tests), the full Chromium suite passed (876 passed, 168 skipped by design).
-- **Criteria 1 and 3, not checked:** both need WebKit to run. Expect some tests to need attention the first time.
+- **Criterion 3, met:** a check broken on purpose made `npm run e2e:webkit` fail (exit code 1). It was then removed.
