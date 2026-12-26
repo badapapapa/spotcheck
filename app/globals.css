@@ -757,6 +757,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
+/* Under 340px the header's wordmark and disclaimer take a line each (62px),
+   so the summary bar is as tall: the header must not show below it. */
+@media (width < 340px) {
+  .summary-bar > .page {
+    min-height: 62px;
+  }
+}
+
 /* The option panel's measured height at each width, held while its code
    (and Recharts) loads, so nothing below moves when it arrives. */
 .option-panel-min-h {
