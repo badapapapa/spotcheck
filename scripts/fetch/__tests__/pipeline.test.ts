@@ -97,7 +97,7 @@ describe("the daily job writes nothing when anything fails", () => {
       fetchEcbCrosses: reserveFx(files),
       fetchHomeDates: fakeHomeDates,
       fetchSora: async (from) => sora.filter((r) => r[0] >= from),
-      fetchFredSeries: async (_id, from) => dff.filter((r) => r[0] >= from),
+      fetchFedFunds: async (from) => dff.filter((r) => r[0] >= from),
       readJson: fakeReadJson(files),
       writeIfChanged: (path) => {
         writes.push(path);
