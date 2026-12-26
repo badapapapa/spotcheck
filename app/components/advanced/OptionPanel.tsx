@@ -41,6 +41,7 @@ import { niceTicks, sgdTickDecimals, type Ticks } from "@/lib/ticks.ts";
 import { LIMITS, VOL_LOOKBACKS, type VolLookback } from "@/lib/url-state.ts";
 import { HelpTip } from "../HelpTip";
 import { ChartLegend } from "../ChartLegend";
+import { TextInput } from "../TextInput";
 import { ValueRows } from "../ValueRows";
 
 type Props = {
@@ -227,7 +228,7 @@ export function OptionPanel(props: Props) {
               </HelpTip>
             </div>
             <div className="flex gap-2">
-              <input
+              <TextInput
                 id={`${id}-vol`}
                 type="text"
                 inputMode="decimal"
@@ -238,7 +239,7 @@ export function OptionPanel(props: Props) {
                 value={vol.text}
                 aria-invalid={vol.error ? true : undefined}
                 aria-describedby={`${id}-vol-note`}
-                onChange={(e) => typeVol(e.target.value)}
+                onText={typeVol}
                 className="field-input min-w-0 flex-1"
               />
               <span className="relative flex">
