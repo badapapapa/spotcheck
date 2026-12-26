@@ -22,6 +22,7 @@ import { LIMITS, serializeState, type PlannerState } from "@/lib/url-state.ts";
 import { Breakable } from "./Breakable";
 import { CurrencyPicker } from "./CurrencyPicker";
 import { HelpTip } from "./HelpTip";
+import { TextInput } from "./TextInput";
 
 /** A date problem, and the field it belongs under. */
 export type DateIssue = { field: "startDate" | "deadline"; message: string };
@@ -427,9 +428,9 @@ export function ScenarioForm({
       <p className="t-data-m flex flex-wrap items-center gap-x-2.5 gap-y-2 text-ink">
         <span className="flex max-w-full min-w-0 flex-wrap items-center gap-2 whitespace-nowrap">
           I need
-          <input
+          <TextInput
             {...field("amount")}
-            onChange={(e) => update("amount", e.target.value)}
+            onText={(text) => update("amount", text)}
             onFocus={(e) => focusAmount(e.currentTarget)}
             onBlur={() => blur("amount")}
             aria-describedby={
@@ -458,9 +459,9 @@ export function ScenarioForm({
           }`}
         >
           by
-          <input
+          <TextInput
             {...field("deadline")}
-            onChange={(e) => update("deadline", e.target.value)}
+            onText={(text) => update("deadline", text)}
             onFocus={() => setFocused("deadline")}
             onBlur={() => blur("deadline")}
             aria-describedby={
@@ -591,9 +592,9 @@ export function ScenarioForm({
               help={note ?? "Used by the equal-tranches strategy."}
               error={errorText("tranches")}
             >
-              <input
+              <TextInput
                 {...field("tranches")}
-                onChange={(e) => update("tranches", e.target.value)}
+                onText={(text) => update("tranches", text)}
                 onFocus={() => setFocused("tranches")}
                 onBlur={() => blur("tranches")}
                 inputMode="numeric"
@@ -613,9 +614,9 @@ export function ScenarioForm({
             }
             error={errorText("startDate")}
           >
-            <input
+            <TextInput
               {...field("startDate")}
-              onChange={(e) => update("startDate", e.target.value)}
+              onText={(text) => update("startDate", text)}
               onFocus={() => setFocused("startDate")}
               onBlur={() => blur("startDate")}
               type="date"
@@ -630,9 +631,9 @@ export function ScenarioForm({
             help="What your bank or money changer adds on top of the mid rate."
             error={errorText("spread")}
           >
-            <input
+            <TextInput
               {...field("spread")}
-              onChange={(e) => update("spread", e.target.value)}
+              onText={(text) => update("spread", text)}
               onFocus={() => setFocused("spread")}
               onBlur={() => blur("spread")}
               inputMode="decimal"
@@ -648,9 +649,9 @@ export function ScenarioForm({
               help="% below the starting rate. Used by the Target rate strategy."
               error={errorText("target")}
             >
-              <input
+              <TextInput
                 {...field("target")}
-                onChange={(e) => update("target", e.target.value)}
+                onText={(text) => update("target", text)}
                 onFocus={() => setFocused("target")}
                 onBlur={() => blur("target")}
                 inputMode="decimal"
