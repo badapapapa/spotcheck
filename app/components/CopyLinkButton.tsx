@@ -49,14 +49,14 @@ export function CopyLinkButton({
       {/* Both labels size the same grid cell, even while one is hidden. */}
       <span className="grid text-start">
         <span
-          className={`col-start-1 row-start-1${copied ? " invisible" : ""}`}
+          className={`col-start-1 row-start-1 ${copied ? "invisible" : ""}`}
           aria-hidden={copied}
         >
           {lastValid ? "Copy link to that entry" : "Copy link"}
           {!lastValid && <span className="sr-only"> to this scenario</span>}
         </span>
         <span
-          className={`col-start-1 row-start-1${copied ? "" : " invisible"}`}
+          className={`col-start-1 row-start-1 ${copied ? "" : "invisible"}`}
           aria-hidden={!copied}
         >
           Link copied
