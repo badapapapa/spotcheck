@@ -38,3 +38,10 @@ Reversible with one revert. Blast radius: one button on the Planner.
 ## Review notes
 
 - Acceptance tests on unfixed code, 26 December 2026: all 28 cases failed. With a throwaway fix, all 28 passed.
+- **Codex:** the approach was right and stayed in one file. It reported honestly that its sandbox could not build, and that two time-limited unit tests failed. Both passed on a quieter machine: Claude was running a simulator at the time.
+- **Claude changed two things:**
+  - The label sat off centre, 46px button instead of 44px, because `row-start-1` was written right against `${` and Tailwind never generated the style. No test caught it. The iPhone SE re-check did.
+  - Removed `max-w-full`, `whitespace-normal` and `shrink-0`. The ticket didn't ask for them, and they would have let the label wrap onto two lines.
+- **New acceptance test:** "both labels sit in the middle of the button, beside the icon". It fails on Codex's version in all four projects.
+- **Local results (Claude, 26 December 2026):** `npm run check` passed (673 unit tests), the full browser suite passed (908 passed, 168 skipped by design). The layout-shift score is 0 at all six widths.
+- **Device re-checks, 26 December 2026:** on the iPhone SE and iPhone 17e the button keeps its size and the links stay where they are. [Before and after](../fixed/03-copy-link.jpg).
