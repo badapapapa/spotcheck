@@ -58,7 +58,7 @@ function Tabs({
           ? "hidden h-full items-stretch gap-1 lg:flex"
           : // Three equal columns that can shrink, so a label wraps (200%
             // text) instead of pushing the page sideways.
-            "fixed inset-x-0 bottom-0 z-30 grid min-h-14 grid-cols-[repeat(3,minmax(0,1fr))] border-t bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden"
+            "tab-bar fixed inset-x-0 bottom-0 z-30 grid min-h-14 grid-cols-[repeat(3,minmax(0,1fr))] border-t bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden"
       }
     >
       {TABS.map(({ href, label, Icon }) => {

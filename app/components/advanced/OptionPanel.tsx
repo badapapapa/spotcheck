@@ -226,7 +226,9 @@ export function OptionPanel(props: Props) {
                 {HELP.volatility}
               </HelpTip>
             </div>
-            <div className="flex gap-2">
+            {/* Only larger text puts the menu on a line of its own: the field's
+                smallest width is 0 at the default size. */}
+            <div className="flex flex-wrap gap-2">
               <input
                 id={`${id}-vol`}
                 type="text"
@@ -239,7 +241,7 @@ export function OptionPanel(props: Props) {
                 aria-invalid={vol.error ? true : undefined}
                 aria-describedby={`${id}-vol-note`}
                 onChange={(e) => typeVol(e.target.value)}
-                className="field-input min-w-0 flex-1"
+                className="field-input min-w-[min(27px+104*var(--u),(var(--u)-1px)*1000)] flex-1"
               />
               <span className="relative flex">
                 <select
@@ -325,7 +327,8 @@ export function OptionPanel(props: Props) {
             </span>
           </figcaption>
           <div
-            className="h-72 w-full sm:h-64"
+            // Taller with larger text, for the legend inside it.
+            className="h-[calc(88px+200*var(--u))] w-full sm:h-[calc(156px+100*var(--u))]"
             role="img"
             aria-label={`Total SGD cost against the ${currency} rate on the deadline: unhedged rises with the rate, the forward is flat at ${formatSgd(amount * forward * (1 + spread))}, and the option is capped at ${formatSgd(amount * (premium + K * (1 + spread)))}.`}
           >

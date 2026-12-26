@@ -401,6 +401,11 @@ export function ScenarioForm({
   const deadlineMax = ISO.test(draft.startDate)
     ? latestDeadline(draft.startDate)
     : undefined;
+  // Beside "More options". Hedging uses only the start date and spread, so
+  // its line and fields leave out the planner-only settings.
+  const settings = chips
+    ? `from ${formatDate(s.startDate)}, ${pctText(s.spread)}% fee`
+    : `${conversions}, from ${formatDate(s.startDate)}, ${pctText(s.spread)}% fee, ${pctText(state.targetBelowSpot)}% target`;
 
   return (
     <form
@@ -447,7 +452,7 @@ export function ScenarioForm({
             className="field-chip max-w-full text-right tabular-nums"
             // Grows with the number so the sentence stays tidy.
             style={{
-              width: `calc(${Math.max(4, amountFocusWidth ?? draft.amount.length) + 0.5}ch + 1.75rem)`,
+              width: `calc(${Math.max(4, amountFocusWidth ?? draft.amount.length) + 0.5}ch + 28px)`,
             }}
           />
           <CurrencyPicker value={currency} onChange={changeCurrency} />
@@ -473,7 +478,7 @@ export function ScenarioForm({
             min={deadlineMin}
             max={deadlineMax}
             // Sized to the date it shows, so the sentence fits on one line.
-            className="field-chip w-[calc(9.2em+1.75rem)] max-w-full tabular-nums"
+            className="field-chip w-[calc(9.2em+28px)] max-w-full tabular-nums"
           />
         </span>
       </p>
@@ -565,16 +570,12 @@ export function ScenarioForm({
         onToggle={(e) => setMoreOpen(e.currentTarget.open)}
         className={chips ? "" : "-mt-2"}
       >
-        <summary className="disclosure flex min-h-11 cursor-pointer list-none items-center gap-2 text-ui [&::-webkit-details-marker]:hidden">
+        <summary className="disclosure flex min-h-11 cursor-pointer list-none flex-wrap content-center items-center gap-x-2 text-ui [&::-webkit-details-marker]:hidden">
           <span className="disclosure-label font-medium whitespace-nowrap text-accent">
             More options
           </span>
-          <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground tabular-nums">
-            {/* Hedging uses only the start date and spread, so its summary
-                and fields leave out the planner-only settings. */}
-            {chips
-              ? `from ${formatDate(s.startDate)}, ${pctText(s.spread)}% fee`
-              : `${conversions}, from ${formatDate(s.startDate)}, ${pctText(s.spread)}% fee, ${pctText(state.targetBelowSpot)}% target`}
+          <span className="short-line min-w-0 flex-1 truncate text-sm text-muted-foreground tabular-nums">
+            {settings}
           </span>
           <ChevronDown
             aria-hidden
@@ -582,6 +583,14 @@ export function ScenarioForm({
               moreOpen ? "rotate-180" : ""
             }`}
           />
+          {/* The same words again for larger text, so hidden from screen
+              readers, who already have them above. */}
+          <span
+            aria-hidden
+            className="full-lines basis-full text-sm text-muted-foreground tabular-nums"
+          >
+            {settings}
+          </span>
         </summary>
         <div className="grid gap-x-4 gap-y-4 pt-3 pb-1 sm:grid-cols-2">
           {!chips && (

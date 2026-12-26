@@ -149,7 +149,7 @@ export function Glance({
                       <span className="flex items-start gap-2.5">
                         <span
                           aria-hidden
-                          className="mark mt-1.5 size-2.5 shrink-0 rounded-full"
+                          className="mark mt-[calc(14*var(--u)-8px)] size-2.5 shrink-0 rounded-full"
                           style={{ background: STRATEGY_STYLE[id].color }}
                         />
                         <span data-testid="strategy-name">

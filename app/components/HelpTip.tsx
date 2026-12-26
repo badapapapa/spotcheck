@@ -24,11 +24,11 @@ export function HelpTip(props: {
     <Suspense
       fallback={
         <span
-          className={`-my-2.5 inline-flex size-11 shrink-0 items-center justify-center ${props.inline ? "-mx-1.5" : ""}`}
+          className={`-my-2.5 inline-flex size-11 shrink-0 items-center justify-center ${props.inline ? "mx-[calc(11*var(--u-icon)-17px)]" : ""}`}
         >
           <span
             aria-hidden
-            className="flex size-[22px] items-center justify-center rounded-full border-[1.5px] border-input text-chart font-semibold text-accent"
+            className="flex size-[calc(22*var(--u-icon))] items-center justify-center rounded-full border-[1.5px] border-input text-chart font-semibold text-accent"
           >
             i
           </span>

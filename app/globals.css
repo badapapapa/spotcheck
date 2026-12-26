@@ -40,16 +40,19 @@
      interface text (buttons, nav, tables, value rows) and body. The roles
      with their own weight or family (t-display … t-data-m) are below. */
   --text-*: initial;
-  --text-chart: 12px;
-  --text-chart--line-height: 16px;
-  --text-annotation: 13px;
-  --text-annotation--line-height: 18px;
-  --text-sm: 14px;
-  --text-sm--line-height: 20px;
-  --text-ui: 15px;
-  --text-ui--line-height: 22px;
-  --text-base: 16px;
-  --text-base--line-height: 25px;
+  --text-chart: calc(12 * var(--u));
+  --text-chart--line-height: calc(16 * var(--u));
+  --text-annotation: calc(13 * var(--u));
+  --text-annotation--line-height: calc(18 * var(--u));
+  --text-sm: calc(14 * var(--u));
+  --text-sm--line-height: calc(20 * var(--u));
+  --text-ui: calc(15 * var(--u));
+  --text-ui--line-height: calc(22 * var(--u));
+  --text-base: calc(16 * var(--u));
+  --text-base--line-height: calc(25 * var(--u));
+  --container-2xl: 672px;
+  --container-3xl: 768px;
+  --container-4xl: 896px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
@@ -57,6 +60,12 @@
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
+}
+
+/* Space doesn't grow with text, so it is in px, not Tailwind's rem. (Not
+   "inline", so an icon can use a larger step: see .lucide below.) */
+@theme {
+  --spacing: 4px;
 }
 
 :root {
@@ -80,14 +89,39 @@
   --series-4: #9150a8;
   /* The call option's own colour (DESIGN.md §2): no planner strategy uses it. */
   --series-option: #9a6b00;
+  /* §3 the text unit: 1px, times the phone's text-size setting. Never under
+     1 (12px chart text is already small) and never over 2 (the layout's
+     limit). Large text grows less, up to 1.5, because it starts large.
+     Android's Chrome reports the setting here; iOS is below. */
+  --u: clamp(1px, calc(1px * env(preferred-text-scale, 1)), 2px);
+  --u-title: min(var(--u), 1.5px);
+  --u-bar: min(var(--u), 1.25px); /* the fixed bars, below */
+  --u-icon: min(var(--u), 1.5px); /* icons beside text */
   /* §4 shape and space */
   --shadow-pop: 0 1px 2px rgb(22 24 26 / 6%), 0 8px 24px rgb(22 24 26 / 10%);
-  --content: 75rem;
+  --content: 1200px;
   --measure: 68ch;
   /* §8 motion */
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --fast: 150ms; /* hover and press feedback */
   --base: 200ms; /* a change of state: results arriving, a selection */
+}
+
+/* iPhone and iPad report the setting only through Apple's body text style,
+   which is 17px at the default setting. A Mac has the style too, at 13px,
+   so this is for devices with a touch screen only ("any", so an iPad with a
+   trackpad still counts). The shorthand resets the family and the figures,
+   so both are set again. */
+@supports (font: -apple-system-body) {
+  @media (any-pointer: coarse) {
+    /* :root, to match the default --u above it. */
+    :root {
+      font: -apple-system-body;
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      --u: clamp(1px, calc(1rem / 17), 2px);
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -124,19 +158,22 @@
     font-variant-numeric: tabular-nums;
   }
   /* Phones have fixed bars: the summary bar along the top (56px) and the
-     tab bar along the bottom (56px plus the safe area). Scrolling a control
+     tab bar along the bottom (56px plus the safe area), a little taller with
+     larger text. Scrolling a control
      into view (focus, find, anchors) keeps it clear of both, so a focused
      button is never hidden behind a bar (WCAG 2.4.11). */
   @media (width < 64rem) {
     html {
-      scroll-padding-top: 64px;
-      scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+      scroll-padding-top: calc(64 * var(--u-bar));
+      scroll-padding-bottom: calc(
+        72 * var(--u-bar) + env(safe-area-inset-bottom)
+      );
     }
   }
   body {
     @apply bg-paper text-ink;
-    font-size: 16px;
-    line-height: 25px;
+    font-size: calc(16 * var(--u));
+    line-height: calc(25 * var(--u));
     /* A word (or figure) longer than its line breaks rather than pushing
        the page sideways; it never changes a line that already fits. */
     overflow-wrap: break-word;
@@ -185,89 +222,128 @@
     text-wrap: balance;
   }
   .t-display {
-    font-size: 30px;
-    line-height: 34px;
+    font-size: calc(30 * var(--u-title));
+    line-height: calc(34 * var(--u-title));
     letter-spacing: -0.015em;
   }
   .t-h1 {
-    font-size: 34px;
-    line-height: 40px;
+    font-size: calc(34 * var(--u-title));
+    line-height: calc(40 * var(--u-title));
     letter-spacing: -0.01em;
   }
   .t-h2 {
-    font-size: 20px;
-    line-height: 26px;
+    font-size: calc(20 * var(--u));
+    line-height: calc(26 * var(--u));
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--ink);
     text-wrap: balance;
   }
   .t-h3 {
-    font-size: 17px;
-    line-height: 24px;
+    font-size: calc(17 * var(--u));
+    line-height: calc(24 * var(--u));
     font-weight: 600;
   }
   .t-lede {
-    font-size: 16px;
-    line-height: 25px;
+    font-size: calc(16 * var(--u));
+    line-height: calc(25 * var(--u));
     color: var(--muted);
     max-width: var(--measure);
     text-wrap: pretty;
   }
   .t-small {
-    font-size: 14px;
-    line-height: 20px;
+    font-size: calc(14 * var(--u));
+    line-height: calc(20 * var(--u));
   }
   .t-label {
-    font-size: 13px;
-    line-height: 16px;
+    font-size: calc(13 * var(--u));
+    line-height: calc(16 * var(--u));
     font-weight: 500;
     color: var(--muted);
   }
   .t-data-l {
-    font-size: 32px;
-    line-height: 36px;
+    font-size: calc(32 * var(--u-title));
+    line-height: calc(36 * var(--u-title));
     font-weight: 500;
     letter-spacing: -0.02em;
   }
   .t-data-m {
-    font-size: 20px;
-    line-height: 26px;
+    font-size: calc(20 * var(--u-title));
+    line-height: calc(26 * var(--u-title));
     font-weight: 500;
     letter-spacing: -0.01em;
   }
   @media (width >= 64rem) {
     .t-display {
-      font-size: 60px;
-      line-height: 64px;
+      font-size: calc(60 * var(--u-title));
+      line-height: calc(64 * var(--u-title));
     }
     .t-h1 {
-      font-size: 44px;
-      line-height: 50px;
+      font-size: calc(44 * var(--u-title));
+      line-height: calc(50 * var(--u-title));
     }
     .t-h2 {
-      font-size: 24px;
-      line-height: 30px;
+      font-size: calc(24 * var(--u));
+      line-height: calc(30 * var(--u));
     }
     .t-lede {
-      font-size: 19px;
-      line-height: 30px;
+      font-size: calc(19 * var(--u));
+      line-height: calc(30 * var(--u));
     }
     .t-data-l {
-      font-size: 40px;
-      line-height: 44px;
+      font-size: calc(40 * var(--u-title));
+      line-height: calc(44 * var(--u-title));
     }
     .t-data-m {
-      font-size: 22px;
-      line-height: 28px;
+      font-size: calc(22 * var(--u-title));
+      line-height: calc(28 * var(--u-title));
     }
   }
   /* The logo's name: the serif at one size everywhere. */
   .t-wordmark {
     font-family: var(--font-serif);
-    font-size: 23px;
+    font-size: calc(23 * var(--u-title));
     line-height: 1;
     font-weight: 400;
+  }
+  /* The bars that stay on screen take room from everything else, so their
+     text grows less. (iOS barely grows its own bars either.) */
+  .header-bar,
+  .summary-bar,
+  .tab-bar {
+    --u: var(--u-bar);
+    --u-title: var(--u-bar);
+    --u-icon: var(--u-bar);
+    font-size: calc(16 * var(--u));
+    line-height: calc(25 * var(--u));
+  }
+  /* One line each at the top, so on narrow phones they grow less still.
+     Otherwise the plan beside Edit would be cut off, and the header would
+     take two lines and show below the summary bar that covers it. */
+  .header-bar,
+  .summary-bar {
+    --u: clamp(1px, calc(100vw / 340), var(--u-bar));
+    --u-title: var(--u);
+    --u-icon: var(--u);
+  }
+  /* Chart labels keep one size: their places are worked out for it, and the
+     table beside each chart has the same figures in the larger text. */
+  svg:not(.lucide) {
+    --u: 1px;
+  }
+  /* Icons (lucide) grow with the text beside them. */
+  .lucide {
+    --spacing: calc(4 * var(--u-icon));
+  }
+  /* A line that is shortened with "…" at the default text size, and written
+     out in full, on lines of its own, at any larger one. Both are in the
+     page; the difference between --u and 1px opens one and closes the other. */
+  .short-line {
+    max-height: max(0px, calc(100px - (var(--u) - 1px) * 100000));
+  }
+  .full-lines {
+    max-height: calc((var(--u) - 1px) * 100000);
+    overflow: hidden;
   }
   .prose-measure {
     max-width: var(--measure);
@@ -387,12 +463,14 @@
 
   /* §7 fields. Chips sit inside the converter sentence. */
   .field-chip {
-    @apply inline-flex h-11 min-w-0 items-center rounded-md border-[1.5px] border-input bg-surface px-3 text-ink;
+    @apply inline-flex min-w-0 items-center rounded-md border-[1.5px] border-input bg-surface px-3 text-ink;
     font: inherit;
+    height: max(44px, calc(36 * var(--u-title)));
     transition: border-color var(--fast) var(--ease);
   }
   .field-input {
-    @apply h-11 w-full rounded-md border-[1.5px] border-input bg-surface px-3 text-base text-ink;
+    @apply w-full rounded-md border-[1.5px] border-input bg-surface px-3 text-base text-ink;
+    height: max(44px, calc(30 * var(--u)));
     transition: border-color var(--fast) var(--ease);
   }
   .field-chip:hover,
@@ -483,7 +561,7 @@
   .glance-fit[data-stacked] tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 0.75rem;
+    column-gap: 12px;
   }
   .glance-fit[data-stacked] tr > :first-child {
     grid-column: 1 / -1;
@@ -492,13 +570,13 @@
     text-align: left;
   }
   .glance-fit[data-stacked] tbody td {
-    padding-bottom: 0.5rem;
+    padding-bottom: 8px;
   }
   /* A select styled as a field: the browser's arrow is replaced by the
      chevron the currency picker uses (drawn by the component). */
   .field-select {
     appearance: none;
-    padding-right: 2.25rem;
+    padding-right: calc(36 * var(--u-icon));
     cursor: pointer;
   }
   /* Disclosures (More options): the label behaves like a link on hover. */

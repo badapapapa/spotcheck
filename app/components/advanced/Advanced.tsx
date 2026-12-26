@@ -250,7 +250,10 @@ function ratesFirst(d: Loaded): string {
 function Notice({ children }: { children: React.ReactNode }) {
   return (
     <p className="prose-measure mt-10 flex gap-2 border-t pt-6">
-      <Info aria-hidden className="mt-1 size-4 shrink-0 text-caution" />
+      <Info
+        aria-hidden
+        className="mt-[calc(12*var(--u)-8*var(--u-icon))] size-4 shrink-0 text-caution"
+      />
       <span>{children}</span>
     </p>
   );
@@ -405,7 +408,7 @@ function Panels({
           length of time before it starts, so the first period begins one
           plan-length after SORA does.
         </p>
-        <div className="mt-8 min-h-[36rem] space-y-8 lg:max-w-4xl">
+        <div className="mt-8 min-h-[576px] space-y-8 lg:max-w-4xl">
           {history.status === "loading" && (
             <div aria-hidden className="space-y-8">
               <div className="skeleton h-[200px]" />
@@ -447,7 +450,7 @@ function HedgingSkeleton() {
     // Taller than any screen, so the footer never jumps when panels arrive.
     <div aria-hidden className="mt-12 space-y-6">
       <div className="skeleton h-9 w-3/4 max-w-2xl" />
-      <div className="skeleton h-[60rem]" />
+      <div className="skeleton h-[960px]" />
     </div>
   );
 }
@@ -543,7 +546,7 @@ function HedgingIntro() {
   ];
   return (
     <dl
-      className="t-small grid content-start gap-x-4 gap-y-2 sm:grid-cols-[6rem_minmax(0,1fr)] lg:col-span-5"
+      className="t-small grid content-start gap-x-4 gap-y-2 sm:grid-cols-[calc(96*var(--u))_minmax(0,1fr)] lg:col-span-5"
       data-testid="hedging-intro"
     >
       {rows.map(([term, text]) => (
