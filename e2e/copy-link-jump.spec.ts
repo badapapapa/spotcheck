@@ -87,6 +87,32 @@ for (const width of [320, 375, 390, 393, 412, 440])
     ).toEqual([expect.stringContaining("a=9000")]);
   });
 
+test("both labels sit in the middle of the button, beside the icon", async ({
+  page,
+}) => {
+  await open(page, 390);
+  const button = page.getByRole("button", { name: /^(Copy link|Link copied)/ });
+  await button.scrollIntoViewIfNeeded();
+  const offCentre = (text: string) =>
+    button.evaluate((b, text) => {
+      const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      while (walker.nextNode())
+        if (walker.currentNode.textContent === text)
+          range.selectNodeContents(walker.currentNode);
+      const middle = (r: DOMRect) => r.top + r.height / 2;
+      const label = range.getBoundingClientRect();
+      if (label.height === 0) throw new Error(`"${text}" isn't drawn`);
+      return Math.abs(middle(label) - middle(b.getBoundingClientRect()));
+    }, text);
+  // The standard button height (DESIGN.md: 44px).
+  expect((await button.boundingBox())!.height).toBe(44);
+  expect(await offCentre("Copy link")).toBeLessThanOrEqual(1);
+  await button.click();
+  await expect(button).toHaveText(/Link copied/);
+  expect(await offCentre("Link copied")).toBeLessThanOrEqual(1);
+});
+
 test("320px: the longer label for an entry with an error fits", async ({
   page,
 }) => {
