@@ -31,6 +31,12 @@ Reversible with one revert. Blast radius: CI only. It may be flaky at first, so 
 
 ## Questions
 
-- Blocked until the GitHub billing lock is cleared.
+- WebKit has not run yet. It needs either CI, once the GitHub billing lock is cleared, or an 86 MB download on this Mac.
 
 ## Review notes
+
+- **Built, 26 December 2026:** a `mobile-safari` project (iPhone 17 profile), `npm run e2e:webkit`, and a separate CI job. 260 cases are set to run in WebKit.
+- **Phone-only tests** now ask whether the device is a phone, not whether the project is called "mobile", so they also apply to the iPhone project.
+- **Left out of WebKit:** the mouse wheel test (Playwright has no wheel in mobile WebKit), the two clipboard tests and the memory test. The last three need Chromium and already said so.
+- **Criterion 2, met:** the Chromium list is identical, all 1,044 cases. `npm run check` passed (673 unit tests), the full Chromium suite passed (876 passed, 168 skipped by design).
+- **Criteria 1 and 3, not checked:** both need WebKit to run. Expect some tests to need attention the first time.
