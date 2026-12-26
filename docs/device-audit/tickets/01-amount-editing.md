@@ -52,6 +52,7 @@ Reversible with one revert. Blast radius: the main input on two pages. No data o
 ## Review notes
 
 - Acceptance tests on unfixed code, 26 December 2026: 61 cases failed and 24 passed (the 24 cover behaviour that must not change); 3 phone-only cases are skipped elsewhere. With a throwaway fix, all of them passed.
-- **Codex:** right first time, one file changed, nothing outside the ticket. It also keeps a caret or partial selection in place, which the ticket didn't ask for in words but criteria 9 and 10 need. Its sandbox could not build or run browser tests, and it said so.
-- **Claude changed:** nothing in the code.
-- **Local results (Claude, 26 December 2026):** `npm run check` passed (673 unit tests), the full browser suite passed (961 passed, 171 skipped by design).
+- **Codex:** one file changed, nothing outside the ticket. It also keeps a caret or partial selection in place, which criteria 9 and 10 need. Its sandbox could not build or run browser tests, and it said so.
+- **Claude changed:** one line. Codex removed the comma on a timer, so a key pressed before the timer ran, on a slow or busy phone, still gave "9,0000". It now happens straight after the focus event. Claude's first review missed this; a full run of all fixes together caught it.
+- **New acceptance test:** "typing straight after focus works while the page is busy". It fails on Codex's version in all four projects.
+- **Local results (Claude, 26 December 2026):** `npm run check` passed (673 unit tests), the full browser suite passed (965 passed, 171 skipped by design), and the ticket's tests passed six times in a row.
