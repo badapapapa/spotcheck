@@ -39,3 +39,4 @@ Reversible with one revert. Blast radius: picker search results only.
 - **Codex:** right first time, two lines, nothing outside the ticket.
 - **Claude changed:** nothing in the code.
 - **Local results (Claude, 26 December 2026):** `npm run check` passed (675 unit tests), the full browser suite passed (876 passed, 168 skipped by design).
+- **Device re-checks, 26 December 2026:** "Holland" finds the euro on the iPhone SE and iPhone 17e. [Before and after](../fixed/02-holland.jpg).
