@@ -16,7 +16,8 @@
     "fetch-data": "node scripts/fetch/run.ts",
     "quality": "node scripts/quality/run.ts",
     "validate-data": "node scripts/fetch/validate.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "e2e:webkit": "E2E_ENGINE=webkit playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
