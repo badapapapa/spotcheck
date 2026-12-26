@@ -12,7 +12,7 @@ import { type fetchEcbCrosses } from "./ecb.ts";
 import { type fetchFx } from "./frankfurter.ts";
 import { KNOWN_ANOMALIES } from "./known-anomalies.ts";
 import { FX_SOURCES } from "./sources.ts";
-import { FRED_SOURCE, type fetchFredSeries } from "./fred.ts";
+import { FED_BOARD_SOURCE, type fetchFedFunds } from "./fed-board.ts";
 import { stringifyDataFile, type readJson, type writeIfChanged } from "./io.ts";
 import { MAS_SOURCE, type fetchSora } from "./mas.ts";
 import {
@@ -63,12 +63,11 @@ function merge<R extends readonly [string, ...unknown[]]>(
 export type PipelineDeps = {
   today: string;
   full: boolean;
-  fredApiKey?: string;
   fetchFx: typeof fetchFx;
   fetchEcbCrosses: typeof fetchEcbCrosses;
   fetchHomeDates: typeof fetchHomeDates;
   fetchSora: typeof fetchSora;
-  fetchFredSeries: typeof fetchFredSeries;
+  fetchFedFunds: typeof fetchFedFunds;
   readJson: typeof readJson;
   writeIfChanged: typeof writeIfChanged;
   log: (message: string) => void;
@@ -86,7 +85,6 @@ export async function runPipeline(
   const { today, full, readJson, writeIfChanged, log } = deps;
   const fetchFx = deps.fetchFx;
   const fetchSora = deps.fetchSora;
-  const fetchFredSeries = deps.fetchFredSeries;
   const oldFx = new Map<string, FxFile | undefined>();
   const files: DataFiles = { fx: new Map(), sora: undefined, rates: new Map() };
 
@@ -174,20 +172,20 @@ export async function runPipeline(
   };
   files.sora = sora;
 
-  // USD effective fed funds rate from FRED.
+  // USD effective fed funds rate from the Federal Reserve Board. As with FX,
+  // rows from another source are never kept: the history is rebuilt in full.
   const oldDff = readJson("rates/USD-DFF.json", RateFileSchema);
-  const dffFrom = fetchStart(oldDff?.rows, DFF_START, full);
-  log(
-    `USD-DFF: fetching from ${dffFrom} (${deps.fredApiKey ? "FRED API" : "public CSV, no key set"})`,
-  );
+  const sameSource = oldDff?.source === FED_BOARD_SOURCE ? oldDff : undefined;
+  const dffFrom = fetchStart(sameSource?.rows, DFF_START, full);
+  log(`USD-DFF: fetching from ${dffFrom}`);
   const dff: RateFile = {
     kind: "rate",
     series: "USD-DFF",
     unit: "decimal, annualised (ACT/360 as published)",
-    source: FRED_SOURCE,
+    source: FED_BOARD_SOURCE,
     rows: merge(
-      oldDff?.rows,
-      await fetchFredSeries("DFF", dffFrom, today, deps.fredApiKey),
+      sameSource?.rows,
+      await deps.fetchFedFunds(dffFrom, today),
       dffFrom,
     ),
   };
@@ -267,7 +265,7 @@ const ATTRIBUTION: MetaFile["attribution"] = [
     url: "https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx",
   },
   {
-    name: "FRED, Federal Reserve Bank of St. Louis",
-    url: "https://fred.stlouisfed.org/series/DFF",
+    name: "Board of Governors of the Federal Reserve System, H.15 Selected Interest Rates",
+    url: "https://www.federalreserve.gov/releases/h15/",
   },
 ];

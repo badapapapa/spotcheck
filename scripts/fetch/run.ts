@@ -7,8 +7,8 @@
 
 import { fetchHomeDates } from "./calendars.ts";
 import { fetchEcbCrosses } from "./ecb.ts";
+import { fetchFedFunds } from "./fed-board.ts";
 import { fetchFx } from "./frankfurter.ts";
-import { fetchFredSeries } from "./fred.ts";
 import { readJson, writeIfChanged } from "./io.ts";
 import { fetchSora } from "./mas.ts";
 import { runPipeline } from "./pipeline.ts";
@@ -22,12 +22,11 @@ try {
   await runPipeline({
     today: todaySgt(),
     full: process.argv.includes("--full"),
-    fredApiKey: process.env.FRED_API_KEY,
     fetchFx,
     fetchEcbCrosses,
     fetchHomeDates,
     fetchSora,
-    fetchFredSeries,
+    fetchFedFunds,
     readJson,
     writeIfChanged,
     log: (m) => console.log(m),
