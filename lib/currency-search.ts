@@ -44,6 +44,7 @@ const COUNTRIES: Record<string, string[]> = {
   EUR: [
     "Austria",
     "Belgium",
+    "Bulgaria",
     "Croatia",
     "Cyprus",
     "Estonia",
@@ -58,6 +59,7 @@ const COUNTRIES: Record<string, string[]> = {
     "Luxembourg",
     "Malta",
     "Netherlands",
+    "Holland",
     "Portugal",
     "Slovakia",
     "Slovenia",
