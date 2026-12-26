@@ -92,7 +92,7 @@ export function CurrencyCombobox({
         <Combobox.Positioner align="start" sideOffset={6} className="z-50">
           <Combobox.Popup
             aria-label="Choose a currency"
-            className="w-[min(22rem,var(--available-width))] overflow-hidden rounded-md border bg-surface text-foreground shadow-[var(--shadow-pop)]"
+            className="w-[min(352px,var(--available-width))] overflow-hidden rounded-md border bg-surface text-foreground shadow-[var(--shadow-pop)]"
           >
             <div className="flex items-center gap-2 border-b px-3">
               <Search
@@ -102,7 +102,7 @@ export function CurrencyCombobox({
               <Combobox.Input
                 aria-label="Search by country, currency or code"
                 placeholder="Country, currency or code"
-                className="h-12 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
+                className="min-h-12 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
               />
             </div>
             <Combobox.Empty>
@@ -115,7 +115,7 @@ export function CurrencyCombobox({
                 </p>
               </div>
             </Combobox.Empty>
-            <Combobox.List className="max-h-[min(22rem,calc(var(--available-height)-3.5rem))] overflow-y-auto overscroll-contain py-1">
+            <Combobox.List className="max-h-[min(352px,calc(var(--available-height)-56px))] overflow-y-auto overscroll-contain py-1">
               {(group: Group) => (
                 <Combobox.Group key={group.value} items={group.items}>
                   <Combobox.GroupLabel className="px-4 pt-3 pb-1 text-annotation font-medium text-muted-foreground">
@@ -129,7 +129,7 @@ export function CurrencyCombobox({
                         // Selected: the check and a green tint. Highlighted
                         // (pointer or arrow keys): the sunken band, which
                         // wins when the two coincide; the check stays.
-                        className="grid min-h-11 cursor-default grid-cols-[3rem_1fr_1rem] items-center gap-2 px-4 text-ui select-none data-highlighted:bg-sunken data-selected:not-data-highlighted:bg-accent-soft"
+                        className="grid min-h-11 cursor-default grid-cols-[calc(48*var(--u))_1fr_16px] items-center gap-2 px-4 text-ui select-none data-highlighted:bg-sunken data-selected:not-data-highlighted:bg-accent-soft"
                       >
                         <span className="font-semibold tabular-nums">
                           {c.code}

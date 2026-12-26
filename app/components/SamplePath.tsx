@@ -142,7 +142,8 @@ export const SamplePath = memo(function SamplePath({
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-12 lg:gap-6">
         <div className="min-w-0 lg:col-span-7">
           <div
-            className="h-72 w-full"
+            // 288px, and taller with larger text, for the legend inside it.
+            className="h-[calc(88px+200*var(--u))] w-full"
             role="img"
             aria-label={`SGD per ${scenario.currency} from ${formatDate(w.start)} to ${formatDate(w.deadline)}, with each strategy's conversion dates. The conversions are listed below.`}
           >
@@ -420,7 +421,11 @@ function Conversions({
       {list.map((c, i) => {
         const planned = scheduled[i];
         return (
-          <li key={c.date} className="grid grid-cols-[6.75rem_auto] gap-x-3">
+          <li
+            key={c.date}
+            // 108px for the date; larger text needs only a little more room.
+            className="grid grid-cols-[calc(36px+72*var(--u))_auto] gap-x-3"
+          >
             <span className="whitespace-nowrap">{formatDate(c.date)}</span>
             <span className="whitespace-nowrap">{formatRate(c.rate)}</span>
             {planned && planned !== c.date && (

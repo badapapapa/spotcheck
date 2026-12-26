@@ -32,7 +32,7 @@ export default function AdvancedPage() {
             <div className="skeleton h-11 w-full max-w-xl" />
             <div className="skeleton h-11 w-64" />
             {/* Taller than any screen, so the footer never jumps. */}
-            <div className="skeleton mt-12 h-[60rem]" />
+            <div className="skeleton mt-12 h-[960px]" />
           </div>
         }
       >

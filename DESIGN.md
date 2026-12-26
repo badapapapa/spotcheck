@@ -86,6 +86,28 @@ One scale, defined once in `app/globals.css`. Tailwind's default sizes are clear
 
 The wordmark (`t-wordmark`, Newsreader 23px) is the logo, not part of the scale.
 
+### Larger text
+
+SpotCheck follows the phone's own text-size setting. The sizes above are the default setting; at that setting, on phones and desktop, nothing differs from them.
+
+- **One unit.** Every size is a multiple of `--u`, which is 1px at the default setting. iPhones and iPads set it through Apple's body text style (`-apple-system-body`), Android's Chrome through `env(preferred-text-scale)`. Never write a text size in px or rem.
+- **Limits:**
+
+| What                             | Unit        | Grows up to |
+| -------------------------------- | ----------- | ----------- |
+| Body, labels, tables, controls   | `--u`       | 2 times     |
+| Titles, large and medium figures | `--u-title` | 1.5 times   |
+| Icons beside text                | `--u-icon`  | 1.5 times   |
+| Header, summary bar and tab bar  | `--u-bar`   | 1.25 times  |
+| Text inside charts               | none        | stays as is |
+
+- **Never smaller.** A setting below the default changes nothing: 12px chart text is already small.
+- **The fixed bars grow less** because they take room from the page. On phones narrower than 425px the header and the summary bar grow less still, so each stays on one line.
+- **Chart labels stay the same size.** Their places are worked out for it, and the table beside each chart has the same figures in the larger text.
+- **Space stays in px** (§4). A column that holds text is sized in `--u`, so it widens with its words.
+- **Nothing is cut off.** A line shortened with "…" at the default size is written out in full at any larger one (`short-line` with `full-lines`).
+- `e2e/text-size.spec.ts` checks the largest setting on phones, phones on their side and iPads. The settings themselves can only be checked on a device or simulator.
+
 Sentence case everywhere. No all-caps eyebrows, no letter-spaced labels.
 
 ### Numbers
