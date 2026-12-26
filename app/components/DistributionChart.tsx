@@ -20,13 +20,15 @@ const TOP = 4;
 const AXIS_H = 28;
 /** Below this width, names sit above their bars instead of beside them. */
 const STACK_BELOW = 560;
+/** The column of names beside the bars. */
+const NAME_W = 168;
 /** Beside a dot with no range (All at once is known on day one). */
 const FIXED_LABEL = "fixed, no range";
 
 export type RangeRow = {
   id: string;
   label: string;
-  /** Drawn instead of `label` when the chart is narrow, so it can't run into the median. */
+  /** Drawn instead of `label` when a full name wouldn't fit, so it can't run into the median or the bars. */
   shortLabel?: string;
   color: string;
   summary: Summary;
@@ -99,10 +101,19 @@ export function RangeChart({
   // Whole dollars unless the scenario itself costs under S$100.
   const scale = Math.max(...rows.map((r) => r.summary.median));
   const sgd = (v: number) => formatSgdAt(v, scale);
-  const name = (r: RangeRow) => (stacked ? (r.shortLabel ?? r.label) : r.label);
   const medianText = (r: RangeRow) => `median ${sgd(r.summary.median)}`;
   const widest = (texts: string[], px: number, weight?: number) =>
     Math.max(...texts.map((t) => textWidth(t, px, weight)));
+  // Every row changes to its short name together, so they read as a set. The
+  // full names are in the readout and the table below.
+  const short =
+    stacked ||
+    widest(
+      rows.map((r) => r.label),
+      14,
+      500,
+    ) > NAME_W;
+  const name = (r: RangeRow) => (short ? (r.shortLabel ?? r.label) : r.label);
   const nameW = widest(rows.map(name), 14, 500);
   const medianW = widest(rows.map(medianText), 14);
   // Narrow: a name and its median share a line while they fit; a huge
@@ -111,7 +122,7 @@ export function RangeChart({
   const medianBelow = stacked && nameW + medianW + 16 > W;
   // Wide: names in a left column, medians in a right column wide enough
   // for the longest median, bars between.
-  const left = stacked ? 0 : 168;
+  const left = stacked ? 0 : NAME_W;
   const right = stacked ? 0 : Math.max(112, Math.ceil(medianW) + 8);
   const all = rows.map((r) => r.summary);
   const lo = Math.min(...all.map((s) => s.min));
