@@ -1,0 +1,36 @@
+# 07 Typing at the moment rates arrive can be lost
+
+**Builder:** Claude (timing inside React, easy to get wrong). **Branch:** `fix/07-early-typing-lost`, not started. **Severity:** low.
+
+## Problem
+
+If you type in the amount box at the exact moment the exchange-rate data arrives, the box can go back to its old number and lose what you typed. The box and the results still agree with each other, so nothing wrong is shown, but the entry has to be typed again.
+
+Found by the first WebKit run (ticket 05). It is in today's app and is not caused by tickets 01 to 06.
+
+## Cause
+
+The box's text is held by React. When the data arrives, React queues a redraw. If a key is pressed just then, the browser changes the box first, the queued redraw puts React's old text back, and only then does the app's typing handler run. It reads the old text, so the typing is gone. Recorded in the failing runs: the box held "0" when the input event started and "15,000" about 13 ms later, in the same event.
+
+## How often
+
+- Existing test "errors state the real limits" (`e2e/robustness.spec.ts`), which types straight after opening the page, repeated on its own in WebKit: 3 of 60, 18 of 60 and, with the other fixes merged, 9 of 60 and once in 3 full runs.
+- Same test in Chromium: 0 of 60.
+- Typing 25 keys one after another while the page loads, 100 page loads in each browser: none lost.
+- Not tried by hand on an iPhone.
+
+## Acceptance criteria
+
+1. "errors state the real limits" passes 300 times in a row in WebKit, unchanged.
+2. A new test holds the rate data back, releases it as a key is pressed, and shows the key is kept. It fails on the unfixed code.
+3. The same holds for the other number fields and on Hedging.
+4. **Negative:** a link, back/forward or a currency change still replaces what is in the box.
+5. Everything in ticket 01 still passes.
+
+## Merge danger
+
+Reversible with one revert. Blast radius: every field in the form on both pages. Do it after ticket 01, which changes the same file.
+
+## Until it is fixed
+
+The WebKit job can fail now and then on that test. CI retries a failed test once, which hides most of these. The test is not skipped or changed.

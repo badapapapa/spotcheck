@@ -202,10 +202,14 @@ test.describe("F09: results that aren't current name the plan they are for", () 
   });
 
   test("the copied link is that entry's", async ({ page, browserName }) => {
-    test.skip(browserName !== "chromium", "clipboard permission");
+    // WebKit has no "clipboard-write" permission: a tap is enough to copy.
     await page
       .context()
-      .grantPermissions(["clipboard-read", "clipboard-write"]);
+      .grantPermissions(
+        browserName === "webkit"
+          ? ["clipboard-read"]
+          : ["clipboard-read", "clipboard-write"],
+      );
     await page.goto(`/?${Q}`);
     await settled(page);
     await page.getByLabel("Amount needed (USD)").fill("1.500,50");

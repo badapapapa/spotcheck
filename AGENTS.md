@@ -54,6 +54,7 @@ All UI work must follow DESIGN.md. Read it before changing any component.
 - `npm run build`: static export to `out/`
 - `npm run fetch-data`: run the data fetchers locally
 - `npm run e2e`: Playwright tests against `out/` (build first)
+- `npm run e2e:webkit`: the same tests in WebKit, run by CI (`npm run e2e` is Chromium only). Needs a browser download, so ask first
 
 ## Codex
 
