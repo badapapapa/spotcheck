@@ -91,7 +91,10 @@ export default function HowItWorks() {
                   "Each period's cost is rescaled to the latest rate, so periods from different years compare fairly. It is a record of what happened, not a forecast.",
                 ],
               ].map(([lead, text], i) => (
-                <li key={lead} className="grid grid-cols-[2rem_minmax(0,1fr)]">
+                <li
+                  key={lead}
+                  className="grid grid-cols-[calc(32*var(--u))_minmax(0,1fr)]"
+                >
                   <span
                     aria-hidden
                     className="t-data-m leading-6 text-muted-foreground tabular-nums"
@@ -141,7 +144,7 @@ export default function HowItWorks() {
 
           <Part id="data" title="The data">
             <div className="space-y-3">{method("sources").body}</div>
-            <dl className="mt-2 grid gap-x-8 border-t sm:grid-cols-[12rem_minmax(0,1fr)]">
+            <dl className="mt-2 grid gap-x-8 border-t sm:grid-cols-[calc(192*var(--u))_minmax(0,1fr)]">
               <dt className="pt-4 font-medium">
                 ECB reference rates ({ecb.length})
               </dt>

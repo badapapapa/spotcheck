@@ -18,7 +18,7 @@ export function ValueRows({
           // than the row wraps.
           className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b py-2.5 last:border-0"
         >
-          <dt className="flex min-w-0 grow basis-0 items-center gap-0.5 text-muted-foreground">
+          <dt className="flex min-w-[6.5em] grow basis-0 items-center gap-0.5 text-muted-foreground">
             {r.label}
           </dt>
           <dd className="ml-auto max-w-full shrink-0 text-right font-semibold tabular-nums">

@@ -50,7 +50,7 @@ export function StrategyGuide({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
         return (
           <li
             key={id}
-            className="grid gap-x-8 gap-y-2 border-b py-6 md:grid-cols-[11rem_minmax(0,1fr)]"
+            className="grid gap-x-8 gap-y-2 border-b py-6 md:grid-cols-[calc(176*var(--u))_minmax(0,1fr)]"
           >
             <Heading className="t-h3 flex items-baseline gap-2.5 self-start">
               <span
