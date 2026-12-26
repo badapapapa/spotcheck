@@ -307,9 +307,11 @@ export function ScenarioForm({
     const plain = original.replaceAll(",", "");
     if (plain === original) return;
 
-    // Let the browser place the caret or select the text before mapping it
-    // onto the ungrouped amount.
-    setTimeout(() => {
+    // Straight after the focus event, never on a timer: a key pressed before
+    // a timer ran would still land in the grouped text ("9,0000"). By then a
+    // script's own selection is set, so it is carried over; a tap or Tab sets
+    // its caret or selection afterwards, on the plain text.
+    queueMicrotask(() => {
       if (document.activeElement !== input || input.value !== original) return;
       const offset = (position: number | null) =>
         original.slice(0, position ?? original.length).replaceAll(",", "")
@@ -322,7 +324,7 @@ export function ScenarioForm({
         setDraft((d) => ({ ...d, amount: plain }));
       });
       input.setSelectionRange(start, end, direction);
-    }, 0);
+    });
   }
 
   /** Leaving a field uses its value at once and tidies its text. */
