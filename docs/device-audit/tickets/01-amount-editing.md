@@ -37,7 +37,7 @@ Replacing the text also drops the selection. Someone who tabs into the field and
 ## Tests
 
 - **Acceptance tests, Codex may not edit:** `e2e/amount-editing.spec.ts`. Run them with `npm run build`, then `npx playwright test e2e/amount-editing.spec.ts`.
-- Existing tests in `e2e/robustness.spec.ts`, `e2e/planner.spec.ts` and `lib/__tests__/number-input.test.ts` must pass unchanged, with one exception awaiting the owner's decision: "the mouse wheel doesn't change a focused number" in `e2e/robustness.spec.ts` expects "15,000" in a focused field, which contradicts criterion 1. Codex may not edit it.
+- Existing tests in `e2e/robustness.spec.ts`, `e2e/planner.spec.ts` and `lib/__tests__/number-input.test.ts` must pass unchanged. In `e2e/robustness.spec.ts`, "the mouse wheel doesn't change a focused number" now expects "15000" in the focused field: the owner approved this on 26 December 2026 and Claude changed it. It counts as an acceptance test.
 
 ## Re-check on
 
