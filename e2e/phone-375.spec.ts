@@ -1,15 +1,19 @@
 import { devices, expect, test } from "@playwright/test";
 
 // A 375px touch phone (the size of the iPhone the review used). These run in
-// the "mobile" project only; the desktop project covers the same pages wide.
+// the phone projects only; the desktop project covers the same pages wide.
+// The device's browser type is left out, so each project keeps its engine.
+const phone = devices["Pixel 7"];
 test.use({
-  ...devices["Pixel 7"],
+  userAgent: phone.userAgent,
+  screen: { width: 412, height: 915 },
+  deviceScaleFactor: phone.deviceScaleFactor,
   viewport: { width: 375, height: 812 },
   hasTouch: true,
   isMobile: true,
 });
 test.beforeEach(({}, info) => {
-  test.skip(info.project.name !== "mobile", "phone-only checks");
+  test.skip(!info.project.name.startsWith("mobile"), "phone-only checks");
 });
 
 const Q = "c=USD&a=15000&s=2026-10-17&d=2027-08-01&k=6&sp=0.5&t=2";
