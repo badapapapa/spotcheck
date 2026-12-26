@@ -44,3 +44,4 @@ Reversible with one revert. Blast radius: one button on the Planner.
   - Removed `max-w-full`, `whitespace-normal` and `shrink-0`. The ticket didn't ask for them, and they would have let the label wrap onto two lines.
 - **New acceptance test:** "both labels sit in the middle of the button, beside the icon". It fails on Codex's version in all four projects.
 - **Local results (Claude, 26 December 2026):** `npm run check` passed (673 unit tests), the full browser suite passed (908 passed, 168 skipped by design). The layout-shift score is 0 at all six widths.
+- **Device re-checks, 26 December 2026:** on the iPhone SE and iPhone 17e the button keeps its size and the links stay where they are. [Before and after](../fixed/03-copy-link.jpg).
