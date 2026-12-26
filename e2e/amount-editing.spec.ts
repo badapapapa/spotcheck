@@ -137,6 +137,25 @@ test("clicking the end of the number types at the end", async ({ page }) => {
   await expect(error(page)).toHaveCount(0);
 });
 
+test("typing straight after focus works while the page is busy", async ({
+  page,
+}) => {
+  // On a slow or busy phone a key can arrive before any timer runs.
+  await page.addInitScript(() => {
+    const original = window.setTimeout.bind(window);
+    window.setTimeout = ((run: () => void, ms = 0) =>
+      original(run, ms + 300)) as typeof window.setTimeout;
+  });
+  await open(page, "/", "9000");
+  const amount = amountField(page);
+  await amount.focus();
+  await page.keyboard.press("End");
+  await page.keyboard.type("0");
+  await expect(amount).toHaveValue("90000");
+  await expect(error(page)).toHaveCount(0);
+  await settledAt(page, 90000);
+});
+
 test("text selected before the field gets focus stays selected", async ({
   page,
 }) => {
