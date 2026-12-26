@@ -13,6 +13,11 @@ const PAGES = [
   ["Hedging", "/advanced"],
 ] as const;
 
+// Arrow keys, one more than "9000" needs. WebKit on a Mac ignores Home and End
+// in every text box, so those would leave the caret where it was.
+const TO_START = Array<string>(5).fill("ArrowLeft");
+const TO_END = Array<string>(5).fill("ArrowRight");
+
 const amountField = (page: Page) => page.getByLabel("Amount needed (USD)");
 const error = (page: Page) => page.getByTestId("error-amount");
 const inUrl = (page: Page) => new URL(page.url()).searchParams.get("a");
@@ -64,9 +69,9 @@ for (const [name, path] of PAGES)
     });
 
     for (const [where, keys, typed, result] of [
-      ["at the start", ["Home"], "1", 19000],
-      ["in the middle", ["Home", "ArrowRight"], "5", 95000],
-      ["at the end", ["End"], "0", 90000],
+      ["at the start", TO_START, "1", 19000],
+      ["in the middle", [...TO_START, "ArrowRight"], "5", 95000],
+      ["at the end", TO_END, "0", 90000],
     ] as const)
       test(`a digit ${where} is accepted and the results update`, async ({
         page,
