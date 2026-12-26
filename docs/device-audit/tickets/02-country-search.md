@@ -21,7 +21,7 @@ Add "Holland" and "Bulgaria" to the EUR entry in `lib/currency-search.ts`. The l
 
 ## Tests
 
-- New cases in `lib/__tests__/currency-search.test.ts`, written by Claude first. **Codex may not edit this file.**
+- **Acceptance tests, Codex may not edit:** `lib/__tests__/currency-search.test.ts`. Run them with `npx vitest run lib/__tests__/currency-search.test.ts --coverage.enabled=false`.
 
 ## Re-check on
 
@@ -34,3 +34,5 @@ Reversible with one revert. Blast radius: picker search results only.
 ## Questions
 
 ## Review notes
+
+- Acceptance tests on unfixed code, 26 December 2026: the new euro test failed and the other 5 passed. With a throwaway fix, all 6 passed.

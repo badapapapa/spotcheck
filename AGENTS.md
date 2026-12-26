@@ -59,9 +59,9 @@ All UI work must follow DESIGN.md. Read it before changing any component.
 
 Codex builds small tickets written by Claude Code. These rules apply to Codex on top of everything above.
 
-- **Scope:** work only on the ticket file you are given (`docs/device-audit/tickets/NN-name.md`), on that ticket's own branch from `main` (`fix/NN-name`). Make the smallest complete change that meets its acceptance criteria.
+- **Scope:** work only on the ticket file you are given (`docs/device-audit/tickets/NN-name.md`), on that ticket's own branch (`fix/NN-name`). Claude Code creates the branch, with the acceptance tests on it, before handing over. Don't create, switch or rebase branches. Make the smallest complete change that meets its acceptance criteria.
 - **Never edit:** `engine/`, `data/`, `scripts/fetch/`, `scripts/quality/`, `.github/`, `public/_headers`, `lib/keep-scenario.ts`, `scripts/csp-hashes.ts`, or any test the ticket marks as an acceptance test.
 - **No new dependencies and no downloads** of any kind.
-- **No pushing to `main` and no merging.**
-- **Prove it:** run `npm run check` and the ticket's tests, then report the exact commands and their results, including failures.
+- **No committing, pushing or merging.** Leave the changes in the working tree. Claude Code reviews and commits them.
+- **Prove it:** run `npm run check` and the ticket's tests, then report the exact commands and their results, including failures. If something stops a command from running, say so. Don't work around it.
 - **Don't guess:** if the ticket is unclear or can't be done within these rules, write the question in the ticket under "Questions" and stop.

@@ -12,6 +12,10 @@ Evidence: [iPhone](../iphone-17e/keyboard-amount.jpg), [iPad](../ipad-a16/amount
 
 In `app/components/ScenarioForm.tsx`, show the amount without commas while the field has focus and is valid ("9000"). Leaving the field already puts the commas back. Leave `lib/number-input.ts` alone: its strict rules are deliberate.
 
+The field's width follows the length of its text, so removing the comma alone would narrow it and shift the sentence. Keep the width it has with the comma.
+
+Replacing the text also drops the selection. Someone who tabs into the field and types 20000 must get 20000, not 900020000. Swap the text just after the focus event, once the browser has set its selection, and select everything again if everything was selected.
+
 ## Acceptance criteria
 
 1. Focusing "9,000" shows "9000". Leaving without typing shows "9,000" and does not change the plan.
@@ -21,19 +25,19 @@ In `app/components/ScenarioForm.tsx`, show the amount without commas while the f
 5. It works on the Planner and Hedging.
 6. **Negative:** typing "15,5" still shows "Use a dot for decimals, e.g. 0.5.", and "15.000" still shows its thousands message.
 7. **Negative:** focusing a field that holds an error leaves the typed text as it is.
-8. **Negative:** focusing without typing moves nothing below the field. The "= USD 9,000" hint must not appear until the text is edited.
+8. **Negative:** focusing without typing moves nothing below the field. The "= USD 9,000" hint must not appear until the text is edited. The field, the picker and the date keep their exact positions.
 9. After a tap at the end of the number, typing continues at the end.
-
-10. A digit typed at the start, middle or end of "9,000" gives 19,000 / 91,000 or similar / 90,000 with no error, and the results match.
+10. A digit typed at the start, middle or end of "9,000" gives 19,000, 95,000 or 90,000 with no error, and the results match.
 11. Pasting "90000", "90,000" or " 9000 " over the field works.
 12. Decimals ("1500.50"), the maximum amount and digits deleted one at a time work.
 13. **Negative:** letters and an empty field show the existing range message, and the results stay on the last valid entry.
 14. All of this holds in the de-DE project.
+15. Tabbing into the field keeps the whole amount selected, so typing replaces it. The same goes for text selected just before the field gets focus.
 
 ## Tests
 
-- New `e2e/amount-editing.spec.ts`, written by Claude first. **Codex may not edit it.**
-- Existing tests in `e2e/robustness.spec.ts`, `e2e/planner.spec.ts` and `lib/__tests__/number-input.test.ts` must pass unchanged.
+- **Acceptance tests, Codex may not edit:** `e2e/amount-editing.spec.ts`. Run them with `npm run build`, then `npx playwright test e2e/amount-editing.spec.ts`.
+- Existing tests in `e2e/robustness.spec.ts`, `e2e/planner.spec.ts` and `lib/__tests__/number-input.test.ts` must pass unchanged, with one exception awaiting the owner's decision: "the mouse wheel doesn't change a focused number" in `e2e/robustness.spec.ts` expects "15,000" in a focused field, which contradicts criterion 1. Codex may not edit it.
 
 ## Re-check on
 
@@ -46,3 +50,5 @@ Reversible with one revert. Blast radius: the main input on two pages. No data o
 ## Questions
 
 ## Review notes
+
+- Acceptance tests on unfixed code, 26 December 2026: 61 cases failed and 24 passed (the 24 cover behaviour that must not change); 3 phone-only cases are skipped elsewhere. With a throwaway fix, all of them passed.
