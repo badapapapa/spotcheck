@@ -18,11 +18,11 @@ SpotCheck is a free, static web app for students going on exchange. It replays h
 
 ## Hard rules (never break these)
 
-1. **No secrets in the repo or the frontend bundle.** The only secret is `FRED_API_KEY`. It lives in GitHub Actions secrets and is read only by the data-fetch job. Never hard-code a key, token or credential. Never print one in logs. Never commit `.env`.
+1. **No secrets in the repo or the frontend bundle.** The project needs none: every data source is public and keyless. Never hard-code a key, token or credential. Never print one in logs. Never commit `.env`.
 2. **No personal data.** No accounts, no databases, no forms that store anything, no cookies. Scenario state lives in the URL only.
 3. **No financial advice.** The UI shows historical scenarios and hedge costs only. Never write "best", "recommended", "you should", "buy now" or similar wording. Keep the disclaimer visible on every page.
 4. **Employer separation.** Build only from public concepts, public data and new code. Do not reproduce anything resembling the owner's employer's internal tools, code, templates, naming or methods. If a request seems to depend on non-public material, stop and ask.
-5. **No paid services.** Only free tiers: GitHub, GitHub Actions, Cloudflare Pages, Frankfurter, MAS, FRED.
+5. **No paid services.** Only free tiers: GitHub, GitHub Actions, Cloudflare Pages, the ECB, Frankfurter, MAS, the Federal Reserve Board.
 6. **Engine purity.** `engine/` is pure TypeScript: no React, no network, no `Date.now()`, no randomness. All inputs are passed in.
 
 ## Working style
@@ -52,7 +52,7 @@ All UI work must follow DESIGN.md. Read it before changing any component.
 - `npm run check`: type-check, lint and all tests
 - `npm run test`: Vitest only
 - `npm run build`: static export to `out/`
-- `npm run fetch-data`: run the data fetchers locally (needs `FRED_API_KEY` in a local `.env`)
+- `npm run fetch-data`: run the data fetchers locally
 - `npm run e2e`: Playwright tests against `out/` (build first)
 
 ## Codex

@@ -40,7 +40,7 @@ spotcheck/
 ├── scripts/fetch/
 │   ├── frankfurter.ts
 │   ├── mas.ts
-│   ├── fred.ts
+│   ├── fed-board.ts
 │   ├── schemas.ts          # Zod schemas + sanity checks
 │   └── run.ts              # entry point: fetch all, validate, write
 ├── engine/
@@ -60,7 +60,6 @@ spotcheck/
 │   └── components/
 ├── lib/url-state.ts        # scenario <-> URL query string
 ├── notebooks/crosscheck.ipynb
-├── .env.example            # FRED_API_KEY= (empty)
 ├── .gitignore              # includes .env, out/, node_modules/
 ├── CLAUDE.md
 ├── SPOTCHECK_PLAN.md
@@ -86,11 +85,11 @@ spotcheck/
 - If no stable API exists for the full history: Ben downloads the historical CSV from the MAS website once **[BEN]**, commit it as `data/seed/sora-history.csv`, and the daily job appends new days from whichever MAS endpoint exists.
 - Store as decimals. SORA is published by 9am on the next Singapore business day, so schedule the cron accordingly (see §2.5).
 
-### 2.3 USD interest rate: FRED (free key)
-- Series: `DFF` (effective federal funds rate, daily, long history) as the USD overnight leg to pair with SORA. Optionally store `SOFR` (starts 2018) for display only.
-- Endpoint: `https://api.stlouisfed.org/fred/series/observations?series_id=DFF&api_key=$FRED_API_KEY&file_type=json&observation_start=2005-01-01`
-- FRED marks missing values as `"."`. Map them to "no observation", not zero.
-- **[BEN]** Create a free FRED API key at fredaccount.stlouisfed.org and add it as the GitHub Actions secret `FRED_API_KEY`. Locally, put it in `.env` (gitignored). The key must never appear in the frontend, logs or commits.
+### 2.3 USD interest rate: Federal Reserve Board, H.15 (no key)
+- Series: `RIFSPFF_N.D` (federal funds effective rate, every calendar day) as the USD overnight leg to pair with SORA. The repo keeps the name `USD-DFF`.
+- Download: `https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip`, the whole release as XML. The fetcher keeps one series from 2005-01-01.
+- Missing values have a status of `ND`, `NA` or `NC`. Map them to "no observation", not zero.
+- The Board's site is public domain unless marked otherwise. Credit the Board as the source.
 
 ### 2.4 Currency list (40)
 USD, CAD, MXN, BRL, ARS, CLP, COP, PEN, CNY, HKD, MOP, JPY, KRW, TWD, INR, IDR, MYR, PHP, THB, VND, BND, KZT, ILS, SAR, TRY, MAD, ZAR, AUD, NZD, EUR, CZK, DKK, HUF, ISK, NOK, PLN, RUB, SEK, CHF, GBP.
@@ -245,7 +244,7 @@ type StrategyResult = { strategy: StrategyId; conversions: Conversion[]; totalSg
   - ESLint + Prettier
   - Vitest
   - `npm run check`
-- Add `.gitignore` (with `.env`), `.env.example`, `CLAUDE.md`, this plan, and a README stub.
+- Add `.gitignore` (with `.env`), `CLAUDE.md`, this plan, and a README stub.
 - `ci.yml`: Node LTS, `npm ci`, `npm run check`, and the gitleaks action, on push and PR.
 - A placeholder home page with the header and disclaimer footer.
 - **[BEN]** Connect the repo in the Cloudflare Pages dashboard: build `npm run build`, output `out`. Enable Cloudflare Web Analytics.
@@ -255,7 +254,6 @@ type StrategyResult = { strategy: StrategyId; conversions: Conversion[]; totalSg
 - Find and report the MAS SORA endpoints (§2.2) **before coding the MAS fetcher**.
 - Implement the fetchers, Zod schemas, sanity checks, `run.ts`, and the backfill of full history.
 - `fetch-data.yml` with cron plus manual dispatch.
-- **[BEN]** Add `FRED_API_KEY` to GitHub Actions secrets.
 - **Gate 1:** history files committed for USD, SORA and DFF; the daily job has run successfully for 7 consecutive days without intervention; a deliberately corrupted test file is rejected by validation. Report file sizes and date ranges.
 
 ### Phase 2: Engine (weeks 4–5)

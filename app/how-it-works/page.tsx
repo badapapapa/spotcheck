@@ -164,7 +164,8 @@ export default function HowItWorks() {
               <dt className="pt-4 font-medium">Interest rates</dt>
               <dd className="t-small border-b pt-1 pb-4 text-muted-foreground sm:pt-4">
                 SORA from the Monetary Authority of Singapore and the US federal
-                funds rate from FRED, used only on the Hedging page.
+                funds rate from the Federal Reserve Board, used only on the
+                Hedging page.
               </dd>
             </dl>
             <p>
