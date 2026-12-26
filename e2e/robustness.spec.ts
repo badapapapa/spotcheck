@@ -363,8 +363,12 @@ test.describe("A5/A6: links and Copy link carry the scenario", () => {
     context,
     browserName,
   }) => {
-    test.skip(browserName !== "chromium", "clipboard permissions");
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    // WebKit has no "clipboard-write" permission: a tap is enough to copy.
+    await context.grantPermissions(
+      browserName === "webkit"
+        ? ["clipboard-read"]
+        : ["clipboard-read", "clipboard-write"],
+    );
     await page.goto("/");
     await expect(page.getByTestId("summary")).toBeVisible();
     const amount = page.getByLabel("Amount needed (USD)");
