@@ -765,11 +765,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   }
 }
 
-/* Under 340px the header's wordmark and disclaimer take a line each (62px),
-   so the summary bar is as tall: the header must not show below it. */
-@media (width < 340px) {
+/* Under about 340px the header's wordmark and disclaimer take a line each
+   (62px), so the summary bar is as tall: the header must not show below it.
+   Some systems draw text a little wider and reach that point sooner, so this
+   starts at 360px, and the plan beside Edit gets 12px of extra room. */
+@media (width < 360px) {
   .summary-bar > .page {
     min-height: 62px;
+    column-gap: 8px;
+  }
+  .summary-bar .btn-secondary {
+    padding-inline: 8px;
   }
 }
 
