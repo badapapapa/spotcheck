@@ -17,7 +17,7 @@ export function TimingDiagram({ tranches = 6 }: { tranches?: number }) {
         {STRATEGY_IDS.map((id) => (
           <li
             key={id}
-            className="grid gap-x-6 gap-y-2 border-b py-4 sm:grid-cols-[11rem_minmax(0,1fr)]"
+            className="grid gap-x-6 gap-y-2 border-b py-4 sm:grid-cols-[calc(176*var(--u))_minmax(0,1fr)]"
           >
             <div>
               <p className="font-medium">{STRATEGY_STYLE[id].label}</p>
@@ -47,7 +47,7 @@ export function TimingDiagram({ tranches = 6 }: { tranches?: number }) {
       </ol>
       <div
         aria-hidden
-        className="t-small flex justify-between text-muted-foreground sm:ml-[calc(11rem+1.5rem)]"
+        className="t-small flex justify-between text-muted-foreground sm:ml-[calc(176*var(--u)+24px)]"
       >
         <span>Start date</span>
         <span>Deadline</span>

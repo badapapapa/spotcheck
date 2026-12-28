@@ -192,8 +192,12 @@ export function Planner() {
         <SummaryBar
           text={`${scenario.currency} ${scenario.amount.toLocaleString("en-SG")} by ${formatDate(scenario.deadline)}`}
           onEdit={() => {
-            converterRef.current?.scrollIntoView({ block: "center" });
-            converterRef.current?.querySelector("input")?.focus();
+            const form = converterRef.current;
+            // Centred, unless larger text makes it taller than the screen:
+            // then its top, where the amount is.
+            const tall = form && form.offsetHeight > window.innerHeight;
+            form?.scrollIntoView({ block: tall ? "start" : "center" });
+            form?.querySelector("input")?.focus();
           }}
         />
       )}
@@ -481,7 +485,7 @@ export function Planner() {
                   outdated={formInvalid}
                 />
               ) : (
-                <div aria-hidden className="skeleton h-[34rem] bg-paper" />
+                <div aria-hidden className="skeleton h-[544px] bg-paper" />
               )}
             </div>
           </SectionBoundary>
@@ -714,7 +718,7 @@ function PeriodDetail({
       </div>
       <div className="mt-6">
         <Suspense
-          fallback={<div aria-hidden className="skeleton h-[34rem] bg-paper" />}
+          fallback={<div aria-hidden className="skeleton h-[544px] bg-paper" />}
         >
           <SamplePath
             fx={series}
