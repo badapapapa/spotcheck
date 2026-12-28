@@ -473,6 +473,14 @@
     height: max(44px, calc(30 * var(--u)));
     transition: border-color var(--fast) var(--ease);
   }
+  /* Safari on iPhone and iPad adds padding and border on top of a date
+     field's width while it has the system look, so a full-width one sticks
+     out of its column. Only those devices support this property. */
+  @supports (-webkit-touch-callout: none) {
+    .field-input[type="date"] {
+      appearance: none;
+    }
+  }
   .field-chip:hover,
   .field-input:hover {
     border-color: var(--ink);
