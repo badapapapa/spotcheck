@@ -245,7 +245,7 @@ Figures never tween through invented intermediate values; they change in one ste
   - Under Copy link: what the link includes. About: no account or cookies, what a shared link shows, and that Cloudflare Web Analytics records the page, not the scenario.
   - Phones: "Explore past periods" after the glance's links jumps to the timeline, clear of the summary bar.
   - A conversion whose day had no published rate shows the date whose rate was used, with "(scheduled …; the next published rate)" under it; the Excel uses the same two dates.
-  - The range chart shortens its axis ticks (S$1.5T, S$20K) only when the full ones would touch, keeping the full value as each tick's accessible name. On phones it puts every median under its name when a name and its median can't share a line; on laptops the median column widens to fit.
+  - The range chart shortens its axis ticks (S$1.5T, S$20K) only when the full ones would touch, keeping the full value as each tick's accessible name. On phones it puts every median under its name when a name and its median can't share a line; on laptops the median column widens to fit. When a full name is wider than its column (Hedging), every row shows its short name, and the readout and the table keep the full ones.
   - Comparison blocks: a label stays whole; a value too wide to share its line goes under it.
 - **Errors:** a results section that fails shows its own message with Try again, in place of that section only, and clears when the plan changes, so the converter stays usable (`SectionBoundary`). Chart axes treat a range smaller than rounding noise as flat (`lib/ticks.ts`).
 
