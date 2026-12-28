@@ -1,4 +1,5 @@
-// Moves and gaps that trip the sanity checks but were reviewed and are real.
+// Moves and gaps that trip the sanity checks but were reviewed and are real,
+// and data-quality flags reviewed and found to be on correct data.
 // Each entry needs a note saying what happened. Add entries only after
 // checking the source data by hand.
 
@@ -34,5 +35,12 @@ export const KNOWN_ANOMALIES: readonly KnownAnomaly[] = [
     date: "2026-10-26",
     kind: "jump",
     note: "Real move: post-runoff sell-off; Al Jazeera reports the real fell 12% against the US dollar in spot trading on 26 Oct 2026, with a partial rebound reported after. Sources: https://aljazeera.com/economy/2026/10/26/brazils-real-sinks-after-lulas-re-election-victory and https://tradingeconomics.com/brazil/currency/news/595076. Raised by the data-quality detector (ECB rate −9.5% against SGD, USD and MXN flat); added 16 Nov 2026.",
+  },
+  {
+    series: "SGD-ISK",
+    date: "2026-12-03",
+    kind: "reviewed",
+    flag: "stale",
+    note: "The stored rate is right. On 3 Dec 2026 the blended source gave 97.45 ISK per SGD for 1, 2 and 3 Dec, which raised the flag; by 4 Dec it had revised 2 and 3 Dec, now 97.48 and 97.70. Checked 28 Dec 2026.",
   },
 ];
