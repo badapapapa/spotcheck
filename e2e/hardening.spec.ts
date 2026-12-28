@@ -46,11 +46,9 @@ test.describe("B2: the period chart's tooltip and legend", () => {
 
   test("a conversion day names the strategy, date and rate", async ({
     page,
-  }, info) => {
-    test.skip(
-      info.project.name === "mobile",
-      "hover tooltip (touch has a readout)",
-    );
+    isMobile,
+  }) => {
+    test.skip(isMobile, "hover tooltip (touch has a readout)");
     await page.goto(`/?${Q}`);
     const chart = page.getByRole("img", { name: /^SGD per USD from / });
     await chart.scrollIntoViewIfNeeded();
@@ -78,8 +76,11 @@ test.describe("B2: the period chart's tooltip and legend", () => {
 });
 
 test.describe("B3: highlighting keeps text readable", () => {
-  test("other rows dim their marks, not their text", async ({ page }, info) => {
-    test.skip(info.project.name === "mobile", "hover");
+  test("other rows dim their marks, not their text", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "hover");
     await page.goto(`/?${Q}`);
     await ready(page);
     const glance = page.getByRole("table", { name: /Median historical cost/ });
@@ -137,8 +138,9 @@ test.describe("B4: smaller accessibility fixes", () => {
 
   test("the date field keeps its focus ring on the calendar button", async ({
     page,
-  }, info) => {
-    test.skip(info.project.name === "mobile", "keyboard");
+    isMobile,
+  }) => {
+    test.skip(isMobile, "keyboard");
     await page.goto(`/?${Q}`);
     await ready(page);
     // The real currency button (it loads just after the page).
@@ -178,8 +180,8 @@ test.describe("B4: smaller accessibility fixes", () => {
     );
   });
 
-  test("a skip link leads to the content", async ({ page }, info) => {
-    test.skip(info.project.name === "mobile", "keyboard");
+  test("a skip link leads to the content", async ({ page, isMobile }) => {
+    test.skip(isMobile, "keyboard");
     await page.goto(`/?${Q}`);
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", { name: "Skip to content" });
@@ -206,8 +208,9 @@ test.describe("B4: smaller accessibility fixes", () => {
 
   test("the phone's Edit bar comes first in the tab order", async ({
     page,
-  }, info) => {
-    test.skip(info.project.name !== "mobile", "phone bar");
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "phone bar");
     await page.goto(`/?${Q}`);
     await ready(page);
     await page.getByTestId("summary").scrollIntoViewIfNeeded();

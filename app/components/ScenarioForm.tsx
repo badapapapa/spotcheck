@@ -2,6 +2,7 @@
 
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { addDays, daysBetween } from "@/engine/calendar.ts";
 import type { ISODate } from "@/engine/types.ts";
 import { convertBetween } from "@/lib/convert.ts";
@@ -21,6 +22,7 @@ import { LIMITS, serializeState, type PlannerState } from "@/lib/url-state.ts";
 import { Breakable } from "./Breakable";
 import { CurrencyPicker } from "./CurrencyPicker";
 import { HelpTip } from "./HelpTip";
+import { TextInput } from "./TextInput";
 
 /** A date problem, and the field it belongs under. */
 export type DateIssue = { field: "startDate" | "deadline"; message: string };
@@ -107,6 +109,7 @@ export function ScenarioForm({
   const [errors, setErrors] = useState<Partial<Record<Name, string>>>({});
   const [note, setNote] = useState<string | undefined>();
   const [focused, setFocused] = useState<Name | null>(null);
+  const [amountFocusWidth, setAmountFocusWidth] = useState<number | null>(null);
   // The currency picked while its rates load (usually instant: cached).
   const [pendingCurrency, setPendingCurrency] = useState<string | null>(null);
   const [moreOpen, setMoreOpen] = useState(
@@ -123,6 +126,7 @@ export function ScenarioForm({
   if (synced !== key) {
     setSynced(key);
     setDraft(toDraft(state));
+    setAmountFocusWidth(null);
     setErrors({});
     setNote(undefined);
     setPendingCurrency(null);
@@ -264,6 +268,7 @@ export function ScenarioForm({
   }
 
   function update(name: Name, value: string) {
+    if (name === "amount") setAmountFocusWidth(null);
     const d = { ...draft, [name]: value };
     setDraft(d);
     if (timer.current) clearTimeout(timer.current);
@@ -296,9 +301,37 @@ export function ScenarioForm({
     timer.current = setTimeout(() => commit(r.next), COMMIT_DELAY_MS);
   }
 
+  function focusAmount(input: HTMLInputElement) {
+    setFocused("amount");
+    if (errors.amount) return;
+    const original = input.value;
+    const plain = original.replaceAll(",", "");
+    if (plain === original) return;
+
+    // Straight after the focus event, never on a timer: a key pressed before
+    // a timer ran would still land in the grouped text ("9,0000"). By then a
+    // script's own selection is set, so it is carried over; a tap or Tab sets
+    // its caret or selection afterwards, on the plain text.
+    queueMicrotask(() => {
+      if (document.activeElement !== input || input.value !== original) return;
+      const offset = (position: number | null) =>
+        original.slice(0, position ?? original.length).replaceAll(",", "")
+          .length;
+      const start = offset(input.selectionStart);
+      const end = offset(input.selectionEnd);
+      const direction = input.selectionDirection ?? undefined;
+      flushSync(() => {
+        setAmountFocusWidth(original.length);
+        setDraft((d) => ({ ...d, amount: plain }));
+      });
+      input.setSelectionRange(start, end, direction);
+    });
+  }
+
   /** Leaving a field uses its value at once and tidies its text. */
   function blur(name: Name) {
     setFocused(null);
+    if (name === "amount") setAmountFocusWidth(null);
     if (timer.current) {
       clearTimeout(timer.current);
       timer.current = null;
@@ -350,6 +383,7 @@ export function ScenarioForm({
   });
   const echo =
     focused === "amount" &&
+    amountFocusWidth === null &&
     amountRead.ok &&
     formatNumberText(amountRead.value) !== draft.amount.trim()
       ? `= ${currency} ${formatNumberText(amountRead.value)}`
@@ -394,10 +428,10 @@ export function ScenarioForm({
       <p className="t-data-m flex flex-wrap items-center gap-x-2.5 gap-y-2 text-ink">
         <span className="flex max-w-full min-w-0 flex-wrap items-center gap-2 whitespace-nowrap">
           I need
-          <input
+          <TextInput
             {...field("amount")}
-            onChange={(e) => update("amount", e.target.value)}
-            onFocus={() => setFocused("amount")}
+            onText={(text) => update("amount", text)}
+            onFocus={(e) => focusAmount(e.currentTarget)}
             onBlur={() => blur("amount")}
             aria-describedby={
               shownError("amount")
@@ -414,7 +448,7 @@ export function ScenarioForm({
             className="field-chip max-w-full text-right tabular-nums"
             // Grows with the number so the sentence stays tidy.
             style={{
-              width: `calc(${Math.max(4, draft.amount.length) + 0.5}ch + 1.75rem)`,
+              width: `calc(${Math.max(4, amountFocusWidth ?? draft.amount.length) + 0.5}ch + 1.75rem)`,
             }}
           />
           <CurrencyPicker value={currency} onChange={changeCurrency} />
@@ -425,9 +459,9 @@ export function ScenarioForm({
           }`}
         >
           by
-          <input
+          <TextInput
             {...field("deadline")}
-            onChange={(e) => update("deadline", e.target.value)}
+            onText={(text) => update("deadline", text)}
             onFocus={() => setFocused("deadline")}
             onBlur={() => blur("deadline")}
             aria-describedby={
@@ -558,9 +592,9 @@ export function ScenarioForm({
               help={note ?? "Used by the equal-tranches strategy."}
               error={errorText("tranches")}
             >
-              <input
+              <TextInput
                 {...field("tranches")}
-                onChange={(e) => update("tranches", e.target.value)}
+                onText={(text) => update("tranches", text)}
                 onFocus={() => setFocused("tranches")}
                 onBlur={() => blur("tranches")}
                 inputMode="numeric"
@@ -580,9 +614,9 @@ export function ScenarioForm({
             }
             error={errorText("startDate")}
           >
-            <input
+            <TextInput
               {...field("startDate")}
-              onChange={(e) => update("startDate", e.target.value)}
+              onText={(text) => update("startDate", text)}
               onFocus={() => setFocused("startDate")}
               onBlur={() => blur("startDate")}
               type="date"
@@ -597,9 +631,9 @@ export function ScenarioForm({
             help="What your bank or money changer adds on top of the mid rate."
             error={errorText("spread")}
           >
-            <input
+            <TextInput
               {...field("spread")}
-              onChange={(e) => update("spread", e.target.value)}
+              onText={(text) => update("spread", text)}
               onFocus={() => setFocused("spread")}
               onBlur={() => blur("spread")}
               inputMode="decimal"
@@ -615,9 +649,9 @@ export function ScenarioForm({
               help="% below the starting rate. Used by the Target rate strategy."
               error={errorText("target")}
             >
-              <input
+              <TextInput
                 {...field("target")}
-                onChange={(e) => update("target", e.target.value)}
+                onText={(text) => update("target", text)}
                 onFocus={() => setFocused("target")}
                 onBlur={() => blur("target")}
                 inputMode="decimal"

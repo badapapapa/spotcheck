@@ -87,9 +87,9 @@ export function ForwardPanel({
                   {currency} rate: fed funds compounded the same way, to{" "}
                   {formatDate(foreignRateDate)}
                   <HelpTip term="fed funds" inline>
-                    The US federal funds rate, from the Federal Reserve (via
-                    FRED): what banks pay to borrow USD overnight. Compounded
-                    the same way, it stands in for the USD interest rate.
+                    The US federal funds rate, from the Federal Reserve Board:
+                    what banks pay to borrow USD overnight. Compounded the same
+                    way, it stands in for the USD interest rate.
                   </HelpTip>
                 </span>
               ),

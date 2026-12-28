@@ -207,8 +207,8 @@
     },
     "USD-DFF": {
       "first": "2005-01-01",
-      "last": "2026-12-18",
-      "count": 8022
+      "last": "2026-12-22",
+      "count": 8026
     }
   },
   "attribution": [
@@ -225,8 +225,8 @@
       "url": "https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx"
     },
     {
-      "name": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/series/DFF"
+      "name": "Board of Governors of the Federal Reserve System, H.15 Selected Interest Rates",
+      "url": "https://www.federalreserve.gov/releases/h15/"
     }
   ]
 }
