@@ -39,9 +39,8 @@ jobs:
       - run: npm ci --ignore-scripts
       # Fetches new days, validates every file, and writes nothing (exit 1)
       # if any check fails, so yesterday's data stays live.
+      # Every source is keyless, so no secret is passed.
       - run: npm run fetch-data
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       # The data-quality check (scripts/quality/run.ts) reads the rates and
       # never changes them; it writes data/quality.json and the job summary.
       # A severe flag (a unit error or an inverted rate) exits 1: nothing is

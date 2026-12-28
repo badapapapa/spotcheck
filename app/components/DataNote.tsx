@@ -13,7 +13,10 @@ export function DataNote({
   if (!note) return null;
   return (
     <p className={`t-small flex gap-2 ${className}`} data-testid="data-note">
-      <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-caution" />
+      <Info
+        aria-hidden
+        className="mt-[calc(10*var(--u)-8*var(--u-icon))] size-4 shrink-0 text-caution"
+      />
       <span>{note}</span>
     </p>
   );

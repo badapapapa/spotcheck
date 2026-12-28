@@ -2,213 +2,213 @@
   "series": {
     "SGD-ARS": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7241
+      "last": "2026-12-28",
+      "count": 7249
     },
     "SGD-CLP": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7260
+      "last": "2026-12-28",
+      "count": 7269
     },
     "SGD-COP": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7269
+      "last": "2026-12-28",
+      "count": 7277
     },
     "SGD-PEN": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7226
+      "last": "2026-12-28",
+      "count": 7235
     },
     "SGD-MOP": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7167
+      "last": "2026-12-28",
+      "count": 7172
     },
     "SGD-TWD": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7228
+      "last": "2026-12-28",
+      "count": 7236
     },
     "SGD-VND": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7170
+      "last": "2026-12-28",
+      "count": 7178
     },
     "SGD-KZT": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7196
+      "last": "2026-12-28",
+      "count": 7205
     },
     "SGD-SAR": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7219
+      "last": "2026-12-28",
+      "count": 7227
     },
     "SGD-MAD": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7273
+      "last": "2026-12-28",
+      "count": 7281
     },
     "SGD-ISK": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7192
+      "last": "2026-12-28",
+      "count": 7200
     },
     "SGD-RUB": {
       "first": "1999-01-04",
-      "last": "2026-12-16",
-      "count": 7274
+      "last": "2026-12-28",
+      "count": 7282
     },
     "SGD-USD": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-CAD": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-MXN": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-BRL": {
       "first": "2000-01-13",
-      "last": "2026-12-15",
-      "count": 6890
+      "last": "2026-12-24",
+      "count": 6897
     },
     "SGD-CNY": {
       "first": "2000-01-13",
-      "last": "2026-12-15",
-      "count": 6891
+      "last": "2026-12-24",
+      "count": 6898
     },
     "SGD-HKD": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-JPY": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-KRW": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-INR": {
       "first": "2000-01-13",
-      "last": "2026-12-15",
-      "count": 6891
+      "last": "2026-12-24",
+      "count": 6898
     },
     "SGD-IDR": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-MYR": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-PHP": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-THB": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-ILS": {
       "first": "2000-01-13",
-      "last": "2026-12-15",
-      "count": 6890
+      "last": "2026-12-24",
+      "count": 6897
     },
     "SGD-TRY": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-ZAR": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-AUD": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-NZD": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-EUR": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-CZK": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-DKK": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-HUF": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-NOK": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-PLN": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-SEK": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-CHF": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-GBP": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SGD-BND": {
       "first": "1999-01-04",
-      "last": "2026-12-15",
-      "count": 7158
+      "last": "2026-12-24",
+      "count": 7165
     },
     "SORA": {
       "first": "2005-07-01",
-      "last": "2026-12-15",
-      "count": 5386
+      "last": "2026-12-24",
+      "count": 5393
     },
     "USD-DFF": {
       "first": "2005-01-01",
-      "last": "2026-12-14",
-      "count": 8018
+      "last": "2026-12-22",
+      "count": 8026
     }
   },
   "attribution": [
@@ -225,8 +225,8 @@
       "url": "https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx"
     },
     {
-      "name": "FRED, Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/series/DFF"
+      "name": "Board of Governors of the Federal Reserve System, H.15 Selected Interest Rates",
+      "url": "https://www.federalreserve.gov/releases/h15/"
     }
   ]
 }

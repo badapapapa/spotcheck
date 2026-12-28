@@ -2,6 +2,7 @@
 
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { addDays, daysBetween } from "@/engine/calendar.ts";
 import type { ISODate } from "@/engine/types.ts";
 import { convertBetween } from "@/lib/convert.ts";
@@ -21,6 +22,7 @@ import { LIMITS, serializeState, type PlannerState } from "@/lib/url-state.ts";
 import { Breakable } from "./Breakable";
 import { CurrencyPicker } from "./CurrencyPicker";
 import { HelpTip } from "./HelpTip";
+import { TextInput } from "./TextInput";
 
 /** A date problem, and the field it belongs under. */
 export type DateIssue = { field: "startDate" | "deadline"; message: string };
@@ -107,6 +109,7 @@ export function ScenarioForm({
   const [errors, setErrors] = useState<Partial<Record<Name, string>>>({});
   const [note, setNote] = useState<string | undefined>();
   const [focused, setFocused] = useState<Name | null>(null);
+  const [amountFocusWidth, setAmountFocusWidth] = useState<number | null>(null);
   // The currency picked while its rates load (usually instant: cached).
   const [pendingCurrency, setPendingCurrency] = useState<string | null>(null);
   const [moreOpen, setMoreOpen] = useState(
@@ -123,6 +126,7 @@ export function ScenarioForm({
   if (synced !== key) {
     setSynced(key);
     setDraft(toDraft(state));
+    setAmountFocusWidth(null);
     setErrors({});
     setNote(undefined);
     setPendingCurrency(null);
@@ -264,6 +268,7 @@ export function ScenarioForm({
   }
 
   function update(name: Name, value: string) {
+    if (name === "amount") setAmountFocusWidth(null);
     const d = { ...draft, [name]: value };
     setDraft(d);
     if (timer.current) clearTimeout(timer.current);
@@ -296,9 +301,37 @@ export function ScenarioForm({
     timer.current = setTimeout(() => commit(r.next), COMMIT_DELAY_MS);
   }
 
+  function focusAmount(input: HTMLInputElement) {
+    setFocused("amount");
+    if (errors.amount) return;
+    const original = input.value;
+    const plain = original.replaceAll(",", "");
+    if (plain === original) return;
+
+    // Straight after the focus event, never on a timer: a key pressed before
+    // a timer ran would still land in the grouped text ("9,0000"). By then a
+    // script's own selection is set, so it is carried over; a tap or Tab sets
+    // its caret or selection afterwards, on the plain text.
+    queueMicrotask(() => {
+      if (document.activeElement !== input || input.value !== original) return;
+      const offset = (position: number | null) =>
+        original.slice(0, position ?? original.length).replaceAll(",", "")
+          .length;
+      const start = offset(input.selectionStart);
+      const end = offset(input.selectionEnd);
+      const direction = input.selectionDirection ?? undefined;
+      flushSync(() => {
+        setAmountFocusWidth(original.length);
+        setDraft((d) => ({ ...d, amount: plain }));
+      });
+      input.setSelectionRange(start, end, direction);
+    });
+  }
+
   /** Leaving a field uses its value at once and tidies its text. */
   function blur(name: Name) {
     setFocused(null);
+    if (name === "amount") setAmountFocusWidth(null);
     if (timer.current) {
       clearTimeout(timer.current);
       timer.current = null;
@@ -350,6 +383,7 @@ export function ScenarioForm({
   });
   const echo =
     focused === "amount" &&
+    amountFocusWidth === null &&
     amountRead.ok &&
     formatNumberText(amountRead.value) !== draft.amount.trim()
       ? `= ${currency} ${formatNumberText(amountRead.value)}`
@@ -368,6 +402,11 @@ export function ScenarioForm({
   const deadlineMax = ISO.test(draft.startDate)
     ? latestDeadline(draft.startDate)
     : undefined;
+  // Beside "More options". Hedging uses only the start date and spread, so
+  // its line and fields leave out the planner-only settings.
+  const settings = chips
+    ? `from ${formatDate(s.startDate)}, ${pctText(s.spread)}% fee`
+    : `${conversions}, from ${formatDate(s.startDate)}, ${pctText(s.spread)}% fee, ${pctText(state.targetBelowSpot)}% target`;
 
   return (
     <form
@@ -394,10 +433,10 @@ export function ScenarioForm({
       <p className="t-data-m flex flex-wrap items-center gap-x-2.5 gap-y-2 text-ink">
         <span className="flex max-w-full min-w-0 flex-wrap items-center gap-2 whitespace-nowrap">
           I need
-          <input
+          <TextInput
             {...field("amount")}
-            onChange={(e) => update("amount", e.target.value)}
-            onFocus={() => setFocused("amount")}
+            onText={(text) => update("amount", text)}
+            onFocus={(e) => focusAmount(e.currentTarget)}
             onBlur={() => blur("amount")}
             aria-describedby={
               shownError("amount")
@@ -414,7 +453,7 @@ export function ScenarioForm({
             className="field-chip max-w-full text-right tabular-nums"
             // Grows with the number so the sentence stays tidy.
             style={{
-              width: `calc(${Math.max(4, draft.amount.length) + 0.5}ch + 1.75rem)`,
+              width: `calc(${Math.max(4, amountFocusWidth ?? draft.amount.length) + 0.5}ch + 28px)`,
             }}
           />
           <CurrencyPicker value={currency} onChange={changeCurrency} />
@@ -425,9 +464,9 @@ export function ScenarioForm({
           }`}
         >
           by
-          <input
+          <TextInput
             {...field("deadline")}
-            onChange={(e) => update("deadline", e.target.value)}
+            onText={(text) => update("deadline", text)}
             onFocus={() => setFocused("deadline")}
             onBlur={() => blur("deadline")}
             aria-describedby={
@@ -440,7 +479,7 @@ export function ScenarioForm({
             min={deadlineMin}
             max={deadlineMax}
             // Sized to the date it shows, so the sentence fits on one line.
-            className="field-chip w-[calc(9.2em+1.75rem)] max-w-full tabular-nums"
+            className="field-chip w-[calc(9.2em+28px)] max-w-full tabular-nums"
           />
         </span>
       </p>
@@ -532,16 +571,12 @@ export function ScenarioForm({
         onToggle={(e) => setMoreOpen(e.currentTarget.open)}
         className={chips ? "" : "-mt-2"}
       >
-        <summary className="disclosure flex min-h-11 cursor-pointer list-none items-center gap-2 text-ui [&::-webkit-details-marker]:hidden">
+        <summary className="disclosure flex min-h-11 cursor-pointer list-none flex-wrap content-center items-center gap-x-2 text-ui [&::-webkit-details-marker]:hidden">
           <span className="disclosure-label font-medium whitespace-nowrap text-accent">
             More options
           </span>
-          <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground tabular-nums">
-            {/* Hedging uses only the start date and spread, so its summary
-                and fields leave out the planner-only settings. */}
-            {chips
-              ? `from ${formatDate(s.startDate)}, ${pctText(s.spread)}% fee`
-              : `${conversions}, from ${formatDate(s.startDate)}, ${pctText(s.spread)}% fee, ${pctText(state.targetBelowSpot)}% target`}
+          <span className="short-line min-w-0 flex-1 truncate text-sm text-muted-foreground tabular-nums">
+            {settings}
           </span>
           <ChevronDown
             aria-hidden
@@ -549,6 +584,14 @@ export function ScenarioForm({
               moreOpen ? "rotate-180" : ""
             }`}
           />
+          {/* The same words again for larger text, so hidden from screen
+              readers, who already have them above. */}
+          <span
+            aria-hidden
+            className="full-lines basis-full text-sm text-muted-foreground tabular-nums"
+          >
+            {settings}
+          </span>
         </summary>
         <div className="grid gap-x-4 gap-y-4 pt-3 pb-1 sm:grid-cols-2">
           {!chips && (
@@ -558,9 +601,9 @@ export function ScenarioForm({
               help={note ?? "Used by the equal-tranches strategy."}
               error={errorText("tranches")}
             >
-              <input
+              <TextInput
                 {...field("tranches")}
-                onChange={(e) => update("tranches", e.target.value)}
+                onText={(text) => update("tranches", text)}
                 onFocus={() => setFocused("tranches")}
                 onBlur={() => blur("tranches")}
                 inputMode="numeric"
@@ -580,9 +623,9 @@ export function ScenarioForm({
             }
             error={errorText("startDate")}
           >
-            <input
+            <TextInput
               {...field("startDate")}
-              onChange={(e) => update("startDate", e.target.value)}
+              onText={(text) => update("startDate", text)}
               onFocus={() => setFocused("startDate")}
               onBlur={() => blur("startDate")}
               type="date"
@@ -597,9 +640,9 @@ export function ScenarioForm({
             help="What your bank or money changer adds on top of the mid rate."
             error={errorText("spread")}
           >
-            <input
+            <TextInput
               {...field("spread")}
-              onChange={(e) => update("spread", e.target.value)}
+              onText={(text) => update("spread", text)}
               onFocus={() => setFocused("spread")}
               onBlur={() => blur("spread")}
               inputMode="decimal"
@@ -615,9 +658,9 @@ export function ScenarioForm({
               help="% below the starting rate. Used by the Target rate strategy."
               error={errorText("target")}
             >
-              <input
+              <TextInput
                 {...field("target")}
-                onChange={(e) => update("target", e.target.value)}
+                onText={(text) => update("target", text)}
                 onFocus={() => setFocused("target")}
                 onBlur={() => blur("target")}
                 inputMode="decimal"

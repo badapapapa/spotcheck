@@ -39,6 +39,28 @@ describe("searchCurrencies", () => {
     expect(codes("zzz")).toEqual([]);
   });
 
+  // Acceptance tests for docs/device-audit/tickets/02-country-search.md.
+  it("finds the euro by every country that uses it, and by Holland", () => {
+    // The 21 members since Bulgaria joined on 1 January 2026.
+    const members =
+      "Austria Belgium Bulgaria Croatia Cyprus Estonia Finland France Germany Greece Ireland Italy Latvia Lithuania Luxembourg Malta Netherlands Portugal Slovakia Slovenia Spain".split(
+        " ",
+      );
+    expect(members).toHaveLength(21);
+    for (const country of [...members, "Holland", "holland", " HOLLAND "])
+      expect(codes(country), country).toEqual(["EUR"]);
+  });
+
+  it("leaves the untyped order and other searches alone", () => {
+    expect(codes("")).toEqual(
+      "USD GBP EUR AUD CAD KRW JPY ARS BND BRL CHF CLP CNY COP CZK DKK HKD HUF IDR ILS INR ISK KZT MAD MOP MXN MYR NOK NZD PEN PHP PLN RUB SAR SEK THB TRY TWD VND ZAR".split(
+        " ",
+      ),
+    );
+    expect(codes("Hungary")).toEqual(["HUF"]);
+    expect(codes("zzz")).toEqual([]);
+  });
+
   it("has search terms for every currency", () => {
     for (const c of CURRENCIES) {
       expect(countriesFor(c.code).length, c.code).toBeGreaterThan(0);

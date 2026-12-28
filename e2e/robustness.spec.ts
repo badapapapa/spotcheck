@@ -314,10 +314,11 @@ test.describe("A4: partial values", () => {
     await page.goto("/?c=USD&a=15000");
     const amount = page.getByLabel("Amount needed (USD)");
     await amount.focus();
+    await expect(amount).toHaveValue("15000");
     await amount.hover();
     await page.mouse.wheel(0, -300);
     await page.waitForTimeout(700);
-    await expect(amount).toHaveValue("15,000");
+    await expect(amount).toHaveValue("15000");
     expect(query(page).get("a")).toBe("15000");
   });
 });
@@ -363,8 +364,12 @@ test.describe("A5/A6: links and Copy link carry the scenario", () => {
     context,
     browserName,
   }) => {
-    test.skip(browserName !== "chromium", "clipboard permissions");
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    // WebKit has no "clipboard-write" permission: a tap is enough to copy.
+    await context.grantPermissions(
+      browserName === "webkit"
+        ? ["clipboard-read"]
+        : ["clipboard-read", "clipboard-write"],
+    );
     await page.goto("/");
     await expect(page.getByTestId("summary")).toBeVisible();
     const amount = page.getByLabel("Amount needed (USD)");
