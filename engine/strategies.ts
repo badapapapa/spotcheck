@@ -76,18 +76,6 @@ export function target(fx: Series, s: Scenario): StrategyResult {
   return result("target", [convert(fx, s.deadline, s.amount, s.spread)]);
 }
 
-export const STRATEGIES: Record<
-  StrategyId,
-  (fx: Series, s: Scenario) => StrategyResult
-> = { lumpSum, tranches, wait, target };
-
-export const STRATEGY_LABELS: Record<StrategyId, string> = {
-  lumpSum: "Convert all at once",
-  tranches: "Equal tranches",
-  wait: "Wait until deadline",
-  target: "Target rate, else deadline",
-};
-
 export function runAll(
   fx: Series,
   s: Scenario,

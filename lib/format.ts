@@ -76,10 +76,6 @@ export function formatPct(fraction: number): string {
   return `${Number((fraction * 100).toFixed(2))}%`;
 }
 
-export function formatAmount(value: number, currency: string): string {
-  return `${currency} ${value.toLocaleString("en-SG", { maximumFractionDigits: 2 })}`;
-}
-
 /** FX rate in SGD per unit with enough significant figures for small units. */
 export function formatRate(rate: number): string {
   return rate.toPrecision(rate >= 0.1 ? 5 : 4);
