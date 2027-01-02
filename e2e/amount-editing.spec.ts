@@ -85,7 +85,7 @@ for (const [name, path] of PAGES)
         await expect(amount).toHaveValue(String(result));
         await expect(error(page)).toHaveCount(0);
         await settledAt(page, result);
-        expect(inUrl(page)).toBe(String(result));
+        await expect.poll(() => inUrl(page)).toBe(String(result));
         await amount.blur();
         await expect(amount).toHaveValue(result.toLocaleString("en-SG"));
       });
