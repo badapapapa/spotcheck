@@ -45,10 +45,10 @@ const SEED = 20261116;
 const TRIALS = 300;
 const CLEAN_TRIALS = 3000;
 
+// "reviewed" days hold correct data, so they aren't problems to be caught.
+const LISTED = KNOWN_ANOMALIES.filter((a) => a.kind !== "reviewed");
 const isKnown = (f: Flag) =>
-  KNOWN_ANOMALIES.some(
-    (a) => a.series === `SGD-${f.code}` && a.date === f.date,
-  );
+  LISTED.some((a) => a.series === `SGD-${f.code}` && a.date === f.date);
 const years = (s: Series) =>
   (Date.parse(s.dates.at(-1)!) - Date.parse(s.dates[0]!)) /
   (365.25 * 86_400_000);
@@ -78,7 +78,7 @@ type Recall = {
 
 function recall(series: Series[], forest: Forest): Recall[] {
   const byCode = new Map(series.map((s) => [s.code, s]));
-  return KNOWN_ANOMALIES.map((a) => {
+  return LISTED.map((a) => {
     const code = a.series.replace("SGD-", "");
     let s = byCode.get(code)!;
     if (a.kind === "upstream-error") s = brlWithRawPrint(s);

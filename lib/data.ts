@@ -5,10 +5,8 @@ import { fxFileName } from "@/engine/currencies.ts";
 import type { Series } from "@/engine/types.ts";
 import {
   FxFileSchema,
-  MetaFileSchema,
   RateFileSchema,
   SoraFileSchema,
-  type MetaFile,
 } from "@/scripts/fetch/schemas.ts";
 import { fxSeries, rateSeries, soraSeries } from "./series.ts";
 
@@ -68,6 +66,3 @@ export const loadRate = (series: string): Promise<Series> =>
   load(`rates/${series}.json`, "foreign interest-rate history", (j) =>
     rateSeries(RateFileSchema.parse(j)),
   );
-
-export const loadMeta = (): Promise<MetaFile> =>
-  load("meta.json", "data summary", (j) => MetaFileSchema.parse(j));

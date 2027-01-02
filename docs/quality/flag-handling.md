@@ -23,6 +23,7 @@ A flag stays open until it is reviewed; there is no automatic expiry. To close o
 
 - **`jump`** if the move is real (a devaluation, a peg change). The detector never raises a listed day again.
 - **`upstream-error`** if the source published a bad rate. The pipeline drops the day, so the next run removes it from the site.
+- **`reviewed`** if the stored rate is right (the source corrected itself, or the rate really didn't move). The day stays. The entry names the kind of flag it closes (`flag: "stale"`), so any other flag on that day still shows. It can't name a severe flag.
 
 At the history's rate that is about 3 or 4 flags a year across all currencies, mostly real events.
 
