@@ -504,7 +504,7 @@
   /* A segmented button group (the timeline's 1Y / 5Y / 10Y / All): a
      sunken track with the pressed button raised on --surface, readable in
      both themes without a new colour. Full width on phones, with 44px
-     targets; inline from 640px. */
+     targets; inline from 640px, where tablets keep the 44px. */
   .segmented {
     @apply grid w-full grid-cols-4 gap-0.5 rounded-md bg-sunken p-0.5 sm:inline-grid sm:w-auto;
   }
@@ -513,6 +513,12 @@
     transition:
       background-color var(--fast) var(--ease),
       color var(--fast) var(--ease);
+  }
+  /* Tablets only: the height leaves out a phone held sideways. */
+  @media (pointer: coarse) and (height >= 600px) {
+    .segmented > button {
+      min-height: 44px;
+    }
   }
   .segmented > button:not(:disabled):hover {
     @apply text-ink;
