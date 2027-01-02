@@ -132,6 +132,16 @@ export function parseMasCsv(csv: string): SoraRow[] {
   return rows;
 }
 
+/** MAS answered properly, but has nothing for the months asked for. */
+class NoDataError extends Error {}
+
+/** The years a dropdown on the form offers. */
+function offeredYears(html: string, field: string): string[] {
+  const start = html.indexOf(`name="${FIELD_PREFIX}${field}"`);
+  const select = html.slice(start, html.indexOf("</select>", start));
+  return [...select.matchAll(/value="(\d{4})"/g)].map((m) => m[1]!);
+}
+
 /** Downloads one CSV for the months [fromYear/fromMonth, toYear/toMonth]. */
 async function downloadCsv(
   fromYear: number,
@@ -146,6 +156,10 @@ async function downloadCsv(
     .join("; ");
   const html = await page.text();
   assertFormShape(html);
+  // The year before must be there, or the list itself has changed.
+  const years = offeredYears(html, "EndYearDropDownList");
+  if (years.includes(String(toYear - 1)) && !years.includes(String(toYear)))
+    throw new NoDataError(`MAS doesn't offer ${toYear}`);
 
   const form = new URLSearchParams();
   // ASP.NET needs its hidden state fields echoed back.
@@ -174,6 +188,11 @@ async function downloadCsv(
   });
   const type = res.headers.get("content-type") ?? "";
   if (!type.includes("text/csv")) {
+    // The form again, with this panel, is how MAS says "No Results Found".
+    if (/id="ContentPlaceHolder1_NoResultsFoundPanel"/.test(await res.text()))
+      throw new NoDataError(
+        `MAS has no results for ${fromYear}-${fromMonth} to ${toYear}-${toMonth}`,
+      );
     throw new Error(
       `MAS returned '${type}' instead of CSV; the form may have changed`,
     );
@@ -181,7 +200,12 @@ async function downloadCsv(
   return res.text();
 }
 
-/** Fetches SORA rows whose value date falls in [from, to], a year at a time. */
+/**
+ * Fetches SORA rows whose value date falls in [from, to], a year at a time.
+ * `to` is today. MAS has nothing for a new year until its first rate is out,
+ * so from 1 to 10 January that year may be empty, as long as the year before
+ * came back with rows. Any other failure still throws.
+ */
 export async function fetchSora(from: string, to: string): Promise<SoraRow[]> {
   const rows: SoraRow[] = [];
   const startYear = Number(from.slice(0, 4));
@@ -189,9 +213,17 @@ export async function fetchSora(from: string, to: string): Promise<SoraRow[]> {
   for (let year = startYear; year <= endYear; year++) {
     const fromMonth = year === startYear ? Number(from.slice(5, 7)) : 1;
     const toMonth = year === endYear ? Number(to.slice(5, 7)) : 12;
-    rows.push(
-      ...parseMasCsv(await downloadCsv(year, fromMonth, year, toMonth)),
-    );
+    try {
+      rows.push(
+        ...parseMasCsv(await downloadCsv(year, fromMonth, year, toMonth)),
+      );
+    } catch (e) {
+      const newYear =
+        year === endYear && to >= `${year}-01-01` && to <= `${year}-01-10`;
+      const hasYearBefore = rows.some(([d]) => d.startsWith(`${year - 1}-`));
+      if (!(e instanceof NoDataError && newYear && hasYearBefore)) throw e;
+      console.log(`SORA: skipping ${year} for now. ${e.message}`);
+    }
   }
   return rows.filter(([date]) => date >= from && date <= to);
 }
