@@ -93,15 +93,26 @@ export function nightly(
   const from = prev
     ? daysBefore(prev.checkedThrough, RECHECK_DAYS)
     : daysBefore(latest, FIRST_RUN_DAYS);
-  const reviewed = (currency: string, date: string) =>
-    known.some((a) => a.series === `SGD-${currency}` && a.date === date);
+  // A listed day closes its flag. "reviewed" closes only the kind of flag it
+  // names, so anything else found on that day still shows.
+  const reviewed = (
+    currency: string,
+    date: string,
+    kind: QualityFlag["kind"],
+  ) =>
+    known.some(
+      (a) =>
+        a.series === `SGD-${currency}` &&
+        a.date === date &&
+        (a.kind !== "reviewed" || a.flag === kind),
+    );
 
   const raised: Flag[] = [];
   for (const [code, days] of all)
     days.forEach((d, i) => {
       if (d.date < from) return;
       const flag = flagDay(code, days, i, thresholds, forest);
-      if (flag && !reviewed(code, flag.date)) raised.push(flag);
+      if (flag && !reviewed(code, flag.date, flag.kind)) raised.push(flag);
     });
 
   // Earlier open flags, then this run's. Re-judging may add a flag or
@@ -111,7 +122,8 @@ export function nightly(
   const rank = (f: QualityFlag) => (f.severity === "severe" ? 1 : 0);
   const open = new Map<string, QualityFlag>();
   for (const f of prev?.open ?? [])
-    if (!reviewed(f.currency, f.date)) open.set(`${f.currency} ${f.date}`, f);
+    if (!reviewed(f.currency, f.date, f.kind))
+      open.set(`${f.currency} ${f.date}`, f);
   for (const f of raised) {
     const key = `${f.code} ${f.date}`;
     const next = toRecord(f);

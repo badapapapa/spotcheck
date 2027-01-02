@@ -80,14 +80,19 @@ export type MetaFile = z.infer<typeof MetaFileSchema>;
  * events the checks would otherwise reject (a devaluation, a closure).
  * "upstream-error" is a rate the source published by mistake: that day is
  * dropped from the series, as if it were a holiday, and the checks fail if
- * it ever comes back.
+ * it ever comes back. "reviewed" says the stored rate is right: the day
+ * stays, every check here still applies to it, and only the data-quality
+ * flag it names closes (scripts/quality/run.ts). It can't name a severe
+ * flag: a unit error or an inverted rate is never right.
  */
 export type KnownAnomaly = {
   series: string;
   date: string; // date of the observation that trips the check
-  kind: "gap" | "jump" | "upstream-error";
   note: string;
-};
+} & (
+  | { kind: "gap" | "jump" | "upstream-error" }
+  | { kind: "reviewed"; flag: "spike" | "move" | "stale" | "outlier" }
+);
 
 /** The rows without any day listed as an upstream error for `series`. */
 export function dropUpstreamErrors<R extends readonly [string, ...unknown[]]>(

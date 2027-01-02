@@ -200,7 +200,7 @@ jobs:
             + "| Currency | Date | Kind | Severity | Move | z | Peer z | Forest score |\n"
             + "|---|---|---|---|---|---|---|---|\n"
             + ([.open[] | "| \(.currency) | \(.date) | \(.kind) | \(.severity) | \(.move * 100 | fixed(1))% | \(.z | fixed(1)) | \(.peerZ | fixed(1)) | \(.score | fixed(2)) |"] | join("\n"))
-            + "\n\nTo close a flag, add its day to `scripts/fetch/known-anomalies.ts` in a PR: `jump` if the move is real, `upstream-error` if the source published a bad rate (see `docs/quality/flag-handling.md`). This issue is updated each night."
+            + "\n\nTo close a flag, add its day to `scripts/fetch/known-anomalies.ts` in a PR: `jump` if the move is real, `upstream-error` if the source published a bad rate, `reviewed` if the stored rate is right (see `docs/quality/flag-handling.md`). This issue is updated each night."
           ' clean.json > body.md
           if [ -n "$issue" ]; then
             gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file body.md
